@@ -1,0 +1,26 @@
+---
+client:
+  client_type: gemini
+  # auth key is supplied by HERACLES_GEMINI_API_KEY env var
+  timeout: 60
+model_info:
+  model: gemini-3.6-flash
+  temperature: 0.2
+  seed: 123
+agent_info:
+  prompt_settings:
+    base_prompt: agent_prompt.yaml
+  tools:
+    - name: run_cypher_query
+      bound_args:
+        dsgdb_conf:
+          dsg_interface_type: heracles
+          uri: neo4j://$ADT4_HERACLES_IP:$ADT4_HERACLES_PORT
+    - name: send_multirobot_pddl_goal
+      bound_args:
+        planner_topic: /omniplanner_node/multirobot_region_rearrange_objects_pddl/pddl_goal
+    - name: visualize_objects
+      bound_args:
+        viz_topic: /viz_objects_marker_array
+  tool_interface: openai
+  max_iterations: 6

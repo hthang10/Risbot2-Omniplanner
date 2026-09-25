@@ -1,0 +1,7 @@
+neo4j-rust-ext
+numpy
+openai
+parse
+pytest
+pyyaml
+spark-dsg

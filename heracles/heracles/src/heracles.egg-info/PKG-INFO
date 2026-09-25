@@ -1,0 +1,7 @@
+Metadata-Version: 2.1
+Name: heracles
+Version: 0.0.1
+Summary: Cypher / Neo4j support for SparkDSG Scene graphs
+Home-page: https://github.com/npolshakova/heracles
+Author: Aaron Ray, Nina Polshakova
+Author-email: aaronray@mit.edu, ninapolshakova@gmail.com
