@@ -1,0 +1,38 @@
+metadata:
+  description: "ChatDSG Evaluation on Natural Language PDDL Benchmark Dataset with Neo4j Cypher Retrieval"
+
+configurations:
+
+  chatdsg-pddl-eval:
+    dsg_interface:
+      dsg_interface_type: none
+
+    pipeline: agentic
+    phases:
+      main:
+        client:
+          client_type: openai
+          HERACLES_OPENAI_API_KEY: "${HERACLES_OPENAI_API_KEY}"
+          timeout: 20
+
+        model_info:
+          model: gpt-4o-mini
+          temperature: 0.0
+          seed: 123
+
+        agent_info:
+          prompt_settings:
+            base_prompt: $HERACLES_AGENTS_PATH/examples/prompts/cypher/pddl_agent_system_cypher_prompt.yaml
+            output_type: PDDL
+          tools:
+            - name: run_cypher_query
+              bound_args:
+                dsgdb_conf:
+                  dsg_interface_type: heracles
+                  uri: "neo4j://127.0.0.1:7683"
+                  HERACLES_NEO4J_USERNAME: "neo4j"
+                  HERACLES_NEO4J_PASSWORD: "neo4j_pw"
+          tool_interface: openai
+          max_iterations: 6
+
+    questions: /home/hieu/omniplanner_ws/src/heracles_agents/examples/questions/natural_pddl_eval_benchmark.yaml

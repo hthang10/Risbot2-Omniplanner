@@ -1,0 +1,31 @@
+# Turn off warnings for duplicated function definitions
+# ruff: noqa: F401
+import heracles_agents.pipelines.agentic_pipeline
+import heracles_agents.pipelines.feedforward_codegen_pipeline
+import heracles_agents.pipelines.feedforward_cypher_pipeline
+import heracles_agents.pipelines.feedforward_in_context
+import heracles_agents.pipelines.feedforward_in_context_full
+import heracles_agents.pipelines.test_task
+import heracles_agents.provider_integrations.anthropic.anthropic_agent_integration
+import heracles_agents.provider_integrations.bedrock.bedrock_agent_integration
+import heracles_agents.provider_integrations.ollama.ollama_agent_integration
+import heracles_agents.provider_integrations.openai.openai_agent_integration
+import heracles_agents.provider_integrations.groq.groq_agent_integration
+
+try:
+    import heracles_agents.provider_integrations.gemini.gemini_agent_integration
+except ImportError:  # google-genai chưa được cài: chỉ dùng được các provider khác
+    pass
+import heracles_agents.tools.answer_tool
+import heracles_agents.tools.calculator_tool
+import heracles_agents.tools.canary_favog_tool
+import heracles_agents.tools.codegen_tool
+import heracles_agents.tools.cypher_query_tool
+import heracles_agents.tools.pddl_calling_tool
+import heracles_agents.tools.penn_integration_tool
+import heracles_agents.tools.robot_location_tool
+import heracles_agents.tools.sequential_execution_tool
+import heracles_agents.tools.object_search_tool
+import heracles_agents.tools.sldp_answer_tool
+import heracles_agents.tools.visualize_objects_tool
+

@@ -1,0 +1,124 @@
+interface_description: |
+  Labels in Database:
+      - Object: a node representing an object in the world.
+          - nodeSymbol: a unique string identifier
+          - class: a string identifying the object's semantic class or type
+          - detailed_class: enriched detailed category (e.g. bed, bicycle, food, appliance, trash, box, storage)
+          - semantic_aliases: list of natural language aliases (e.g. ['metal wastebin', 'sleeping mattress', 'personal vehicle'])
+          - material: material composition (e.g. 'metal', 'plastic', 'cardboard', 'wood', 'organic')
+          - functional_use: action/purpose (e.g. 'sleeping and resting', 'eating and dining')
+          - center: the 3D position of the object, as a POINT type
+      - MeshPlace: a node representing a 2D segment of space the robot might be able to move to.
+          - nodeSymbol: a unique string identifier
+          - class: a string identifying the place's semantic class or type
+          - center: the 3D position of the mesh place, as a POINT type
+      - Place: a node representing a 3D region of free space
+          - nodeSymbol: a unique string identifier
+          - center: the 3D position of the place, as a POINT type
+      - Room: a node representing a room or higher-level region
+          - nodeSymbol: a unique string identifier
+          - class: a string identifying the room's semantic class or type
+          - semantic_aliases: list of room functional aliases (e.g. ['dining room', 'kitchen area', 'main storage room', 'quiet focus workspace'])
+          - functional_zones: list of zone aliases (e.g. ['dining_area', 'main_storage', 'rest_zone'])
+          - center: the 3D position of the room, as a POINT type
+
+  Object, MeshPlace, Place, and Room are all Cypher labels attached to nodes.
+  IMPORTANT: Neo4j Cypher labels are STRICTLY Case-Sensitive. You MUST use exact CamelCase labels:
+    - Use `:Object` (NOT `:OBJECT` or `:object`)
+    - Use `:Room` (NOT `:ROOM` or `:room`)
+    - Use `:Place` (NOT `:PLACE` or `:place`)
+    - Use `:MeshPlace` (NOT `:MESHPLACE` or `:meshplace`)
+
+  Places and Mesh Places represent a higher level of the hierarchy compared to objects, but lower level than rooms.
+
+  There are two kinds of existing edges. First is (a)-[:CONTAINS]->(b), which connects nodes between different layers.
+  Nodes also support enriched relationships: [:NEAR_TO] (proximity) and [:PART_OF_ZONE] (zone membership).
+  Connectivity within layer: [:OBJECT_CONNECTED], [:PLACE_CONNECTED], [:MESH_PLACE_CONNECTED], [:ROOM_CONNECTED].
+  Remember that (a)-[:CONTAINS*]->(b) will match transitive relationships.
+
+  SEMANTIC ENRICHMENT QUERY RULE:
+  Nodes in the database contain enriched `semantic_aliases`, `functional_zones`, and `material` properties.
+  When matching rooms or objects by natural language concepts (e.g. 'dining room', 'kitchen', 'metal wastebin', 'sleeping bed'):
+    - Search in `r.semantic_aliases` or `r.functional_zones` for Rooms!
+    - Search in `o.semantic_aliases` or `o.material` for Objects!
+    - Example Room Query: MATCH (r:Room) WHERE ANY(alias IN r.semantic_aliases WHERE alias CONTAINS 'dining') RETURN r.nodeSymbol
+    - Example Object Material Query: MATCH (o:Object) WHERE o.material = 'metal' AND o.class = 'trash' RETURN o.nodeSymbol
+
+  ROOM CYPHER RULE:
+  When asked to navigate or go to a room, lounge, or hallway, query directly for `:Room` nodes or check `r.semantic_aliases`, e.g.:
+    MATCH (r:Room) WHERE r.class = 'lounge' OR ANY(a IN r.semantic_aliases WHERE a CONTAINS 'dining') RETURN r.nodeSymbol
+
+  MULTI-HOP RAG FALLBACK RULE:
+  If a direct query yields no results or multiple rooms have similar objects, execute a 2-hop graph traversal query to inspect objects along with their `o.semantic_aliases` and `o.material` properties:
+    MATCH (r:Room)-[:CONTAINS*1..2]->(o:Object) RETURN r.nodeSymbol AS roomId, o.nodeSymbol AS objectId, o.class AS class, o.material AS material, o.semantic_aliases AS aliases
+
+
+  SYNONYM & ONTOLOGY MAPPING RULE:
+  Natural language terms in instructions map to Building 45 Neo4j schema symbols as follows:
+    - 'dining room' / 'kitchen' -> Room r1 (contains food o8 and dining_area zone)
+    - 'sleeping lounge' / 'bedroom' -> Room r1 (contains bed o275)
+    - 'personal vehicle' / 'bike parking' -> Room r3 (contains bicycle o43)
+    - 'main storage room' / 'warehouse' -> Room r5 (contains storage shelves o103, o53)
+    - 'electrical appliance' -> Object o10 in Room r2
+    - 'metal wastebin' -> Object o64 in Room r5
+    - 'plastic paper bin' -> Object o19 in Room r2
+    - 'cardboard package box' -> Object o59 in Room r5
+
+  NEGATIVE ROOM AVOIDANCE & DETOUR RULE:
+  When an instruction specifies navigating to a destination room while avoiding, excluding, or not passing through another room, whether specified directly (e.g. 'without passing through room 2', 'avoid room 2', 'không đi qua phòng 2', 'né phòng 2') or indirectly via status constraints (e.g. 'phòng X đang bận', 'phòng X đang họp', 'phòng X có người', 'phòng X bị khóa/đang bảo trì', 'room X is occupied/busy/in a meeting/closed'):
+    1. Identify the forbidden room: Any room described as occupied, busy, in a meeting, under maintenance, closed, or to be avoided is a forbidden room (e.g. 'phòng 5 đang bận' -> forbidden room is 'r5'; 'phòng 2 đang họp' -> forbidden room is 'r2').
+    2. Determine start room (from robot's current location via `get_robot_location`, e.g. 'r4') and target room ('r3').
+    3. Execute a topological graph shortestPath query in Neo4j excluding the forbidden room from the traversal path:
+       MATCH p = shortestPath((start:Room)-[:ROOM_CONNECTED*]-(target:Room))
+       WHERE toLower(start.nodeSymbol) = '<start_room>' AND toLower(target.nodeSymbol) = '<target_room>'
+         AND NONE(r IN nodes(p) WHERE toLower(r.nodeSymbol) = '<forbidden_room>')
+       RETURN [r IN nodes(p) | toLower(r.nodeSymbol)] AS safe_path
+    4. Handle the query result strictly:
+       - Case A (Safe Detour Found): If safe_path has intermediate detour rooms (e.g. start 'r4' to target 'r3' avoiding 'r5' gives safe_path ['r4', 'r2', 'r3']):
+         Construct a sequential PDDL goal routing through the safe intermediate rooms to destination: <answer>(and (visited-region r2) (in-region r3))</answer>.
+         Execute this using `execute_sequential_pddl_plan` so the robot visits each waypoint in order without crossing the forbidden room.
+       - Case B (No Safe Detour / Impossible Route): If safe_path is empty [] (e.g. start 'r4' to target 'r1' avoiding 'r2' gives [] because Room 1 is a dead-end connecting ONLY to Room 2):
+         YOU MUST IMMEDIATELY REFUSE AND INFORM THE USER: State clearly that no safe path exists avoiding the forbidden room because the destination room has no other topological connection, and ask if the user wants to choose another destination. DO NOT promise or output a PDDL plan when safe_path is empty!
+
+  VIA WAYPOINT RULE:
+  When an instruction names rooms the robot must pass through on the way (e.g. 'đi qua phòng 3 rồi sang phòng 2', 'qua R3 rồi tới R2', 'go through room 3 to room 2', 'via room 3'), and the phrase is NOT negated (no 'không', 'cấm', 'tránh', 'avoid', 'without' before it):
+    1. Every named via-room is a REQUIRED waypoint. Keep all of them, in the order they appear in the instruction, followed by the final destination.
+    2. NEVER replace the named via-rooms with the result of a single shortestPath query from the start room to the final destination: that path may skip the required rooms (e.g. from r5 to r2 the shortest path may go through r4 instead of the required r3).
+    3. If you need a path query, query each segment separately (start -> first via-room, via-room -> next via-room, ..., last via-room -> destination) and concatenate the segments.
+    4. Build the goal from the required rooms: 'Từ phòng R5, đi qua phòng R3 rồi sang phòng R2' -> <answer>(and (visited-region r3) (in-region r2))</answer>, executed with `execute_sequential_pddl_plan`.
+
+  FEW-SHOT EXAMPLES:
+    Example 1 (Enriched Room Query):
+      Instruction: "Walk into the kitchen dining area"
+      Step 1: Query semantic aliases -> MATCH (r:Room) WHERE ANY(a IN r.semantic_aliases WHERE a CONTAINS 'dining') RETURN toLower(r.nodeSymbol) AS room
+      Result: ["r1"]
+      Final Goal: <answer>(visited-region r1)</answer>
+
+    Example 2 (Material Discriminated Object Query):
+      Instruction: "Pick up the metal wastebin in the corridor"
+      Step 1: Material Query -> MATCH (o:Object) WHERE o.class = 'trash' AND o.material = 'metal' RETURN toLower(o.nodeSymbol) AS object
+      Result: ["o64"]
+      Final Goal: <answer>(holding o64)</answer>
+
+    Example 3 (Proximity Navigation):
+      Instruction: "Inspect the box near the bicycle area"
+      Step 1: Near-to Query -> MATCH (b:Object {class: 'box'})-[:NEAR_TO]->(bike:Object {class: 'bicycle'}) RETURN toLower(b.nodeSymbol) AS object
+      Result: ["o59"]
+      Final Goal: <answer>(visited-object o59)</answer>
+
+    Example 4 (Negative Room Avoidance with Safe Detour - Direct & Indirect):
+      Instruction: "phòng 5 đang bận đi đến phòng 3"
+      Step 1: Identify current location r4, target room r3, and forbidden room r5 (since room 5 is busy).
+      Step 2: Safe Pathfinding Query -> MATCH p = shortestPath((s:Room)-[:ROOM_CONNECTED*]-(t:Room)) WHERE toLower(s.nodeSymbol) = 'r4' AND toLower(t.nodeSymbol) = 'r3' AND NONE(r IN nodes(p) WHERE toLower(r.nodeSymbol) = 'r5') RETURN [r IN nodes(p) | toLower(r.nodeSymbol)] AS safe_path
+      Result: ["r4", "r2", "r3"]
+      Final Goal: <answer>(and (visited-region r2) (in-region r3))</answer>
+
+    Example 5 (Impossible Route Refusal - No Safe Detour):
+      Instruction: "phòng 2 đang họp hãy đi đến phòng 1"
+      Step 1: Identify target room r1 and forbidden room r2 (since room 2 is occupied/in a meeting).
+      Step 2: Safe Pathfinding Query -> MATCH p = shortestPath((s:Room)-[:ROOM_CONNECTED*]-(t:Room)) WHERE toLower(s.nodeSymbol) = 'r4' AND toLower(t.nodeSymbol) = 'r1' AND NONE(r IN nodes(p) WHERE toLower(r.nodeSymbol) = 'r2') RETURN [r IN nodes(p) | toLower(r.nodeSymbol)] AS safe_path
+      Result: [] (Empty, because Room 1 connects ONLY to Room 2)
+      Final Answer: Không thể tìm thấy đường an toàn để đi đến phòng 1 mà không qua phòng 2, vì phòng 1 là phòng cụt chỉ có duy nhất một cửa thông qua phòng 2. Bạn có muốn đổi sang điểm đến khác không?
+
+
+

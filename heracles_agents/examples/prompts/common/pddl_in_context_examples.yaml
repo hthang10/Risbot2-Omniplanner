@@ -1,0 +1,37 @@
+in_context_examples:
+  # direct-symbol + visited-place
+  - user: |
+      Instruction: Head to place 100.
+    assistant: "<answer>(visited-place p100)</answer>"
+  # visited-object
+  - user: |
+      Instruction: Move over to the trash.
+    assistant: "<answer>(visited-object o15)</answer>"
+  # visited-region
+  - user: |
+      Instruction: Go to room 1.
+    assistant: "<answer>(visited-region r1)</answer>"
+  # Sequential multi-region waypoint
+  - user: |
+      Instruction: Go to room 3 first and then head to room 5.
+    assistant: "<answer>(and (visited-region r3) (in-region r5))</answer>"
+  # holding
+  - user: |
+      Instruction: Pick up the box
+    assistant: "<answer>(holding o120)</answer>"
+  # object-in-place
+  - user: |
+      Instruction: Move the box to mesh place 11.
+    assistant: "<answer>(object-in-place o120 p11)</answer>"
+  # Conjunction + holding + at-object
+  - user: |
+      Instruction: First pick up the box and then head over to the trash.
+    assistant: "<answer>(and (holding o120) (at-object o15))</answer>"
+  # Multi-hop RAG example
+  - user: |
+      Instruction: Walk into the quiet focus workspace.
+    assistant: "<answer>(visited-region r3)</answer>"
+  # Negative Room Avoidance & Detour
+  - user: |
+      Instruction: Go to room 3 without passing through room 2.
+    assistant: "<answer>(and (visited-region r5) (in-region r3))</answer>"

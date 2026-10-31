@@ -88,7 +88,7 @@ def ground_problem(
     feedback: Any = None,
 ) -> GroundedGotoPointsProblem:
     if start is None:
-        start_pt = np.zeros(2)
+        raise Exception("No robot pose available (TF lookup failed); refusing to plan from origin")
     elif isinstance(start, np.ndarray) and len(start) > 2:
         start_pt = start[:2]
     else:

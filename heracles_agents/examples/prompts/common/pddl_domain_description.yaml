@@ -1,0 +1,35 @@
+domain_description: |
+  <PDDL Domain>
+      The PDDL domain consists of the following predicates described below. These predicates get parameterized by symbols from a 3D scene graph.
+      (visited-place ?P): This predicate indicates that a robot must visit Place '?P' at some point, where '?P' is a placeholder for a Place ID in lowercase (e.g. p100).
+      (at-place ?P): This predicate indicates that a robot must be at Place '?P', where '?P' is a placeholder for a Place ID in lowercase.
+      (visited-object ?O): This predicate indicates that a robot must visit, approach, or inspect Object '?O' at some point, where '?O' is a placeholder for an Object ID in lowercase (e.g. o43).
+      (at-object ?O): This predicate indicates that a robot must be at or finish navigation at Object '?O', where '?O' is a placeholder for an Object ID in lowercase.
+      (visited-region ?R): This predicate indicates that a robot must visit Region/Room '?R' as an intermediate waypoint, where '?R' is a placeholder for a Region ID in lowercase (e.g. r1, r2, r3, r4, r5).
+      (in-region ?R): This predicate indicates that a robot must be inside / finish navigation at Region/Room '?R', where '?R' is a placeholder for a Region ID in lowercase (e.g. r1, r2, r3, r4, r5).
+      The 'at' and 'visited' predicates are useful for specifying locations for robots to go.
+      SEQUENTIAL ORDERING RULE:
+      When an instruction indicates a sequence or order (e.g. 'first... then...', 'after that', 'sau đó', 'rồi mới'), you MUST ALWAYS use (in-region ?R), (at-place ?P), or (at-object ?O) to specify the FINAL destination, and (visited-region ?R), (visited-place ?P), or (visited-object ?O) to specify the INTERMEDIATE waypoints.
+      Example: "Go to room 3 first and then head to room 5" -> (and (visited-region r3) (in-region r5)).
+
+      (holding ?O): This predicate indicates that a robot must be holding an Object '?O', where '?O' is a placeholder for an Object ID in lowercase.
+      The 'holding' predicate is useful for specifying that a robot should pick up an object.
+
+      (object-in-place ?O ?P): This predicate indicates that an Object '?O' must be located inside a Place '?P', where '?O' is a placeholder for an Object ID and '?P' is a placeholder for a Place ID in lowercase.
+
+      CRITICAL RULE FOR ALL GENERATED PDDL GOALS:
+      1. ALL node symbols MUST BE LOWERCASE: Use r1, r2, r3, r4, r5 (NOT R1, R2), o43 (NOT O43), p100 (NOT P100).
+      2. For rooms/regions, ALWAYS use `visited-region` or `in-region` (DO NOT use `visited-room` or `in-room`).
+      3. ROOM LEVEL PRIORITY RULE: When an instruction asks to navigate to or stay in a room/region (e.g. Lounge, Hallway, Room 1-5), you MUST output `(visited-region r<id>)` or `(in-region r<id>)`. DO NOT query or expand child places/objects inside that room into a long 'or' expression.
+      4. EXPLICIT ID STRICT PRIORITY RULE: If the instruction explicitly specifies an exact Entity ID (e.g. o79, o64, o43, o120, p285, p11, r5), ALWAYS use that exact specified ID in the PDDL goal. DO NOT substitute candidate IDs or produce an 'or' disjunction.
+      5. ACTION VERB PREDICATE RULES:
+         - "Go to place pX", "Go directly to place pX", "Navigate to place pX", "Head to place pX" -> MUST use `(visited-place pX)`.
+         - "Move into room rX", "Walk into room rX", "Navigate into room rX" -> MUST use `(visited-region rX)`.
+         - "Move object oX to place pY" -> MUST use `(object-in-place oX pY)`.
+
+      You can compose PDDL goal predicates into more complex goals using the following operators:
+      not: the 'not' operator negates the truth value of the predicate. For example '(not (visited-region r1))' means Region 'r1' should not be visited.
+      and: the 'and' operator is used to indicate that multiple predicates must be true. For example '(and (visited-region r1) (visited-object o43))'.
+      or: the 'or' operator is used to indicate that either one predicate or another predicate must be true. For example '(or (visited-region r1) (visited-object o43))'.
+      If an instruction is not specific about which object, place, mesh place, or room that it is referring to, you MUST use the 'or' operator to construct a PDDL goal.
+  </PDDL Domain>

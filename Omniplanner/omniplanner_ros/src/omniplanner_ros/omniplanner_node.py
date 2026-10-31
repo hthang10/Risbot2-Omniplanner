@@ -108,8 +108,10 @@ class RobotPlanningAdaptor:
         try:
             return get_robot_pose(self.tf_buffer, parent_frame, self.child_frame)
         except Exception as e:
-            self.ros_logger.warning(f"Transform lookup failed ({e}). Defaulting pose to [0, 0, 0, 0]")
-            return np.array([0.0, 0.0, 0.0, 0.0])
+            # Không thay bằng [0, 0, 0, 0]: kế hoạch lập từ một vị trí giả sẽ gửi cho Nav2 một Path
+            # không bắt đầu tại robot. Trả None để yêu cầu lập kế hoạch bị từ chối.
+            self.ros_logger.warning(f"Transform lookup failed ({e}). No pose for {self.name}")
+            return None
 
     def publish_plan(self, plan):
         self.plan_pub.publish(plan)
@@ -325,7 +327,13 @@ class OmniPlannerRos(Node):
             robot_poses = self.get_robot_poses(self.dsg_frame)
             self.get_logger().info(f"Planning with robot poses {robot_poses}")
 
+            plans = plan_dict = None
             try:
+                missing = [n for n, p in robot_poses.items() if p is None]
+                if missing:
+                    raise RuntimeError(
+                        f"no pose for robot(s) {missing} in frame {self.dsg_frame} (check TF/AMCL)"
+                    )
                 plan_request = callback(msg, robot_poses)
                 with self.dsg_lock:
                     all_nodes = [str(n.id) for l in self.dsg_last.layers for n in l.nodes]
@@ -351,7 +359,7 @@ class OmniPlannerRos(Node):
             # set of POIs visited by the new plan). Optional; plugins that
             # don't define this method are unaffected.
             on_plan_compiled = getattr(plugin, "on_plan_compiled", None)
-            if on_plan_compiled is not None:
+            if on_plan_compiled is not None and plan_dict is not None:
                 try:
                     on_plan_compiled(plans, plan_dict)
                 except Exception as exc:

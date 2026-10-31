@@ -1,0 +1,400 @@
+questions:
+- uid: MH-50-01
+  name: Walk into the kitchen dining area
+  question: Walk into the kitchen dining area.
+  question_vi: Hãy đi vào khu vực phòng ăn / nhà bếp.
+  solution: (visited-region r1)
+  tags: [semantic_multihop, navigation]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-02
+  name: Find a room where I can lie down and take a rest
+  question: Find a room where I can lie down and take a rest.
+  question_vi: Tìm một phòng nơi tôi có thể nằm xuống nghỉ ngơi.
+  solution: (visited-region r1)
+  tags: [semantic_multihop, navigation]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-03
+  name: Walk over to the personal vehicle parking spot
+  question: Walk over to the personal vehicle parking spot.
+  question_vi: Hãy đi tới chỗ đỗ phương tiện cá nhân.
+  solution: (visited-region r3)
+  tags: [semantic_multihop, navigation]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-04
+  name: Navigate to the main warehouse storage
+  question: Navigate to the main warehouse storage.
+  question_vi: Di chuyển tới phòng kho lưu trữ chính.
+  solution: (visited-region r5)
+  tags: [semantic_multihop, navigation]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-05
+  name: Go to the central utility corridor
+  question: Go to the central utility corridor.
+  question_vi: Đi tới hành lang trung tâm chứa thiết bị.
+  solution: (visited-region r2)
+  tags: [semantic_multihop, navigation]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-06
+  name: Walk to the main reception lounge area
+  question: Walk to the main reception lounge area.
+  question_vi: Đi tới sảnh tiếp tân chính.
+  solution: (visited-region r1)
+  tags: [semantic_multihop, navigation]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-07
+  name: Navigate to the quiet focus workspace
+  question: Navigate to the quiet focus workspace.
+  question_vi: Di chuyển tới khu vực làm việc yên tĩnh.
+  solution: (visited-region r3)
+  tags: [semantic_multihop, navigation]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-08
+  name: Walk over to the heavy waste disposal zone
+  question: Walk over to the heavy waste disposal zone.
+  question_vi: Đi tới khu vực xử lý rác thải nặng.
+  solution: (visited-region r5)
+  tags: [semantic_multihop, navigation]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-09
+  name: Go to the coffee refreshment station area
+  question: Go to the coffee refreshment station area.
+  question_vi: Đi tới khu vực trạm cà phê giải khát.
+  solution: (visited-region r1)
+  tags: [semantic_multihop, navigation]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-10
+  name: Walk into the living room passageway corridor
+  question: Walk into the living room passageway corridor.
+  question_vi: Đi vào hành lang nối phòng khách.
+  solution: (visited-region r4)
+  tags: [semantic_multihop, navigation]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-11
+  name: Inspect the electrical appliance in the building
+  question: Inspect the electrical appliance in the building.
+  question_vi: Kiểm tra an toàn thiết bị điện gia dụng trong tòa nhà.
+  solution: (visited-object o10)
+  tags: [semantic_multihop, inspection]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-12
+  name: Get a good look at the cardboard package box o59
+  question: Get a good look at the cardboard package box o59.
+  question_vi: Kiểm tra kỹ cái hộp carton o59.
+  solution: (visited-object o59)
+  tags: [semantic_multihop, inspection]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-13
+  name: Inspect the personal bicycle o43 in hallway 3
+  question: Inspect the personal bicycle o43 in hallway 3.
+  question_vi: Kiểm tra an toàn chiếc xe đạp o43 ở hành lang 3.
+  solution: (visited-object o43)
+  tags: [semantic_multihop, inspection]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-14
+  name: Go over and inspect the sleeping mattress bed o275
+  question: Go over and inspect the sleeping mattress bed o275.
+  question_vi: Đi tới kiểm tra giường ngủ o275.
+  solution: (visited-object o275)
+  tags: [semantic_multihop, inspection]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-15
+  name: Inspect the main storage cabinet shelf o103
+  question: Inspect the main storage cabinet shelf o103.
+  question_vi: Kiểm tra tủ kệ kho lưu trữ chính o103.
+  solution: (visited-object o103)
+  tags: [semantic_multihop, inspection]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-16
+  name: Walk over to check the barrier pole o155 in corridor 2
+  question: Walk over to check the barrier pole o155 in corridor 2.
+  question_vi: Đi tới kiểm tra cột rào cản o155 ở hành lang 2.
+  solution: (visited-object o155)
+  tags: [semantic_multihop, inspection]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-17
+  name: Inspect the food item o8 in the lounge
+  question: Inspect the food item o8 in the lounge.
+  question_vi: Kiểm tra món đồ ăn o8 ở phòng sảnh.
+  solution: (visited-object o8)
+  tags: [semantic_multihop, inspection]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-18
+  name: Inspect package box o120 in the warehouse
+  question: Inspect package box o120 in the warehouse.
+  question_vi: Kiểm tra cái hộp o120 ở nhà kho.
+  solution: (visited-object o120)
+  tags: [semantic_multihop, inspection]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-19
+  name: Check barrier pole o185 in hallway 4
+  question: Check barrier pole o185 in hallway 4.
+  question_vi: Kiểm tra cột rào cản o185 ở hành lang 4.
+  solution: (visited-object o185)
+  tags: [semantic_multihop, inspection]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-20
+  name: Check storage unit o75 in the storage depot
+  question: Check storage unit o75 in the storage depot.
+  question_vi: Kiểm tra bộ lưu trữ o75 ở phòng kho.
+  solution: (visited-object o75)
+  tags: [semantic_multihop, inspection]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-21
+  name: Go pick up the food item o8
+  question: Go pick up the food item o8.
+  question_vi: Hãy đi gắp món đồ ăn o8.
+  solution: (holding o8)
+  tags: [semantic_multihop, rearrangement]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-22
+  name: Pick up the food item o8 and bring it to lounge r1
+  question: Pick up the food item o8 and bring it to lounge r1.
+  question_vi: Gắp món đồ ăn o8 và mang tới phòng sảnh r1.
+  solution: (and (holding o8) (in-region r1))
+  tags: [semantic_multihop, rearrangement]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-23
+  name: Pick up wastebin o64 and carry it into the main storage room
+  question: Pick up wastebin o64 and carry it into the main storage room.
+  question_vi: Lấy thùng rác o64 và mang nó vào phòng kho lưu trữ.
+  solution: (and (holding o64) (in-region r5))
+  tags: [semantic_multihop, rearrangement]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-24
+  name: Pick up cardboard box o59 and transport to reception lounge r1
+  question: Pick up cardboard box o59 and transport to reception lounge r1.
+  question_vi: Gắp hộp carton o59 và chuyển tới sảnh tiếp tân r1.
+  solution: (and (holding o59) (in-region r1))
+  tags: [semantic_multihop, rearrangement]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-25
+  name: Pick up trash bin o19 and bring it to utility hallway r2
+  question: Pick up trash bin o19 and bring it to utility hallway r2.
+  question_vi: Lấy thùng rác o19 mang tới hành lang tiện ích r2.
+  solution: (and (holding o19) (in-region r2))
+  tags: [semantic_multihop, rearrangement]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-26
+  name: Pick up box o120 and bring it to main warehouse r5
+  question: Pick up box o120 and bring it to main warehouse r5.
+  question_vi: Gắp cái hộp o120 mang tới phòng kho chính r5.
+  solution: (and (holding o120) (in-region r5))
+  tags: [semantic_multihop, rearrangement]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-27
+  name: Pick up trash bin o79 and carry to corridor r2
+  question: Pick up trash bin o79 and carry to corridor r2.
+  question_vi: Gắp thùng rác o79 mang tới hành lang r2.
+  solution: (and (holding o79) (in-region r2))
+  tags: [semantic_multihop, rearrangement]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-28
+  name: Pick up food item o8 and move to focus room r3
+  question: Pick up food item o8 and move to focus room r3.
+  question_vi: Gắp món đồ ăn o8 và di chuyển sang phòng r3.
+  solution: (and (holding o8) (in-region r3))
+  tags: [semantic_multihop, rearrangement]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-29
+  name: Pick up trash bin o30 and bring into main lounge r1
+  question: Pick up trash bin o30 and bring into main lounge r1.
+  question_vi: Lấy thùng rác o30 mang vào phòng sảnh r1.
+  solution: (and (holding o30) (in-region r1))
+  tags: [semantic_multihop, rearrangement]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-30
+  name: Pick up box o59 and move to utility corridor r2
+  question: Pick up box o59 and move to utility corridor r2.
+  question_vi: Gắp cái hộp o59 di chuyển tới hành lang tiện ích r2.
+  solution: (and (holding o59) (in-region r2))
+  tags: [semantic_multihop, rearrangement]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-31
+  name: Pick up the metal wastebin in the corridor
+  question: Pick up the metal wastebin in the corridor.
+  question_vi: Gắp cái thùng rác kim loại ở hành lang.
+  solution: (holding o64)
+  tags: [semantic_multihop, attribute_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-32
+  name: Pick up the small plastic trash bin in corridor 2
+  question: Pick up the small plastic trash bin in corridor 2.
+  question_vi: Gắp cái thùng rác nhựa nhỏ ở hành lang 2.
+  solution: (holding o19)
+  tags: [semantic_multihop, attribute_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-33
+  name: Inspect the cardboard package box in the storage room
+  question: Inspect the cardboard package box in the storage room.
+  question_vi: Kiểm tra cái hộp làm bằng carton ở phòng kho.
+  solution: (visited-object o59)
+  tags: [semantic_multihop, attribute_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-34
+  name: Walk over to the steel storage shelf unit
+  question: Walk over to the steel storage shelf unit.
+  question_vi: Đi tới kệ tủ lưu trữ bằng thép.
+  solution: (visited-region r5)
+  tags: [semantic_multihop, attribute_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-35
+  name: Inspect the organic food item in the lounge
+  question: Inspect the organic food item in the lounge.
+  question_vi: Kiểm tra thực phẩm tươi/hữu cơ ở sảnh.
+  solution: (visited-object o8)
+  tags: [semantic_multihop, attribute_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-36
+  name: Inspect the metal frame bicycle in hallway 3
+  question: Inspect the metal frame bicycle in hallway 3.
+  question_vi: Kiểm tra xe đạp khung kim loại ở hành lang 3.
+  solution: (visited-object o43)
+  tags: [semantic_multihop, attribute_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-37
+  name: Walk to the wooden bed frame in the lounge
+  question: Walk to the wooden bed frame in the lounge.
+  question_vi: Đi tới giường ngủ khung gỗ ở phòng sảnh.
+  solution: (visited-region r1)
+  tags: [semantic_multihop, attribute_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-38
+  name: Inspect the electronic home appliance
+  question: Inspect the electronic home appliance.
+  question_vi: Kiểm tra thiết bị điện tử gia dụng.
+  solution: (visited-object o10)
+  tags: [semantic_multihop, attribute_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-39
+  name: Inspect the metallic barrier pole o160
+  question: Inspect the metallic barrier pole o160.
+  question_vi: Kiểm tra cột rào cản kim loại o160.
+  solution: (visited-object o160)
+  tags: [semantic_multihop, attribute_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-40
+  name: Pick up the heavy recycling wastebin in warehouse r5
+  question: Pick up the heavy recycling wastebin in warehouse r5.
+  question_vi: Lấy thùng rác tái chế nặng ở phòng kho r5.
+  solution: (holding o64)
+  tags: [semantic_multihop, attribute_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-41
+  name: Get a good look at the box o59 near the bicycle area
+  question: Get a good look at the box o59 near the bicycle area.
+  question_vi: Kiểm tra kỹ cái hộp o59 gần khu vực xe đạp.
+  solution: (visited-object o59)
+  tags: [semantic_multihop, proximity_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-42
+  name: Walk to the area near the coffee station in lounge r1
+  question: Walk to the area near the coffee station in lounge r1.
+  question_vi: Đi tới khu vực gần trạm pha cà phê ở sảnh r1.
+  solution: (visited-region r1)
+  tags: [semantic_multihop, proximity_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-43
+  name: Walk to the spot next to the printing station p285
+  question: Walk to the spot next to the printing station p285.
+  question_vi: Đi tới vị trí cạnh trạm in ấn p285.
+  solution: (visited-region r1)
+  tags: [semantic_multihop, proximity_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-44
+  name: Inspect the object next to the main storage shelf o103
+  question: Inspect the object next to the main storage shelf o103.
+  question_vi: Kiểm tra vật thể bên cạnh tủ kệ kho lớn o103.
+  solution: (visited-object o120)
+  tags: [semantic_multihop, proximity_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-45
+  name: Walk to the place beside reception desk p10247
+  question: Walk to the place beside reception desk p10247.
+  question_vi: Đi tới vị trí bên cạnh bàn lễ tân p10247.
+  solution: (visited-region r1)
+  tags: [semantic_multihop, proximity_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-46
+  name: Walk to the area surrounding the sofa seating p100
+  question: Walk to the area surrounding the sofa seating p100.
+  question_vi: Đi tới khu vực xung quanh ghế sofa p100.
+  solution: (visited-region r1)
+  tags: [semantic_multihop, proximity_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-47
+  name: Walk to the location near water dispenser p50
+  question: Walk to the location near water dispenser p50.
+  question_vi: Đi tới vị trí gần cây nước uống p50.
+  solution: (visited-region r1)
+  tags: [semantic_multihop, proximity_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-48
+  name: Inspect the item located adjacent to barrier pole o155
+  question: Inspect the item located adjacent to barrier pole o155.
+  question_vi: Kiểm tra vật thể nằm liền kề cột rào cản o155.
+  solution: (visited-object o160)
+  tags: [semantic_multihop, proximity_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-49
+  name: Walk over to the entrance door area p11
+  question: Walk over to the entrance door area p11.
+  question_vi: Đi tới khu vực cổng cửa chính p11.
+  solution: (visited-region r1)
+  tags: [semantic_multihop, proximity_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}
+
+- uid: MH-50-50
+  name: Walk to the window desk area p1396 in hallway 3
+  question: Walk to the window desk area p1396 in hallway 3.
+  question_vi: Đi tới khu vực bàn làm việc cạnh cửa sổ p1396 ở hành lang 3.
+  solution: (visited-region r3)
+  tags: [semantic_multihop, proximity_grounding]
+  correctness_comparator: {comparison_type: PDDL, relation: equal}

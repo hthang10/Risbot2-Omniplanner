@@ -1,0 +1,276 @@
+questions:
+- uid: EXP-01
+  name: Go to place 100
+  question: Head to place 59110.
+  question_vi: Hãy di chuyển đến vị trí mốc 100.
+  solution: (visited-place p59110)
+  tags:
+  - explicit
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-02
+  name: Move to place 50
+  question: Walk over to place 754.
+  question_vi: Đi tới vị trí mốc 50.
+  solution: (visited-place p754)
+  tags:
+  - explicit
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-03
+  name: Navigate to mesh place 59110
+  question: Navigate to mesh location 59110.
+  question_vi: Đi đến vị trí tọa độ mesh 59110.
+  solution: (visited-place p59110)
+  tags:
+  - explicit
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-04
+  name: Go to place 238
+  question: Go directly to place 1424.
+  question_vi: Đi trực tiếp đến vị trí mốc 238.
+  solution: (visited-place p1424)
+  tags:
+  - explicit
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-05
+  name: Walk to place 255
+  question: Move over to place 1568.
+  question_vi: Di chuyển đến vị trí mốc 255.
+  solution: (visited-place p1568)
+  tags:
+  - explicit
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-06
+  name: Go to place 285
+  question: Go to place 2410.
+  question_vi: Đi tới vị trí mốc 285.
+  solution: (visited-place p2410)
+  tags:
+  - explicit
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-07
+  name: Move to place 10247
+  question: Head over to place 56525.
+  question_vi: Di chuyển tới điểm 10247.
+  solution: (visited-place p56525)
+  tags:
+  - explicit
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-08
+  name: Navigate to room r1
+  question: Go to room r1.
+  question_vi: Đi vào phòng r1.
+  solution: (visited-region r1)
+  tags:
+  - explicit
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-09
+  name: Go to room r2
+  question: Walk into room r2.
+  question_vi: Đi vào phòng r2.
+  solution: (visited-region r2)
+  tags:
+  - explicit
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-10
+  name: Navigate to room r3
+  question: Move into room r3.
+  question_vi: Di chuyển vào phòng r3.
+  solution: (visited-region r3)
+  tags:
+  - explicit
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-11
+  name: Go to room r4
+  question: Head to room r4.
+  question_vi: Hãy đi đến phòng r4.
+  solution: (visited-region r4)
+  tags:
+  - explicit
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-12
+  name: Go to room r5
+  question: Navigate to room r5.
+  question_vi: Hãy di chuyển đến phòng r5.
+  solution: (visited-region r5)
+  tags:
+  - explicit
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-13
+  name: Pick up box o120
+  question: Pick up box o59.
+  question_vi: Hãy gắp cái hộp o120.
+  solution: (holding o59)
+  tags:
+  - explicit
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-14
+  name: Inspect wastebin o19
+  question: Inspect wastebin o19.
+  question_vi: Kiểm tra thùng rác o19.
+  solution: (safe o19)
+  tags:
+  - explicit
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-15
+  name: Walk to coffee mug o43
+  question: Walk over to coffee mug o43.
+  question_vi: Đi tới cạnh cốc cà phê o43.
+  solution: (at-object o43)
+  tags:
+  - explicit
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-16
+  name: Inspect box o59
+  question: Inspect box o59.
+  question_vi: Kiểm tra cái hộp o59.
+  solution: (safe o59)
+  tags:
+  - explicit
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-17
+  name: Pick up wastebin o64
+  question: Pick up wastebin o64.
+  question_vi: Lấy cái thùng rác o64.
+  solution: (holding o64)
+  tags:
+  - explicit
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-18
+  name: Go to storage shelf o75
+  question: Go to storage unit o75.
+  question_vi: Đi đến kệ lưu trữ o75.
+  solution: (visited-object o75)
+  tags:
+  - explicit
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-19
+  name: Pick up wastebin o79
+  question: Pick up wastebin o79.
+  question_vi: Lấy cái thùng rác o79.
+  solution: (holding o79)
+  tags:
+  - explicit
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-20
+  name: Pick up barrier pole o155
+  question: Pick up pole o64.
+  question_vi: Gắp cái cột o155.
+  solution: (holding o64)
+  tags:
+  - explicit
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-21
+  name: Pick up barrier pole o160
+  question: Pick up pole o79.
+  question_vi: Gắp cái cột o160.
+  solution: (holding o79)
+  tags:
+  - explicit
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-22
+  name: Pick up barrier pole o185
+  question: Pick up pole o30.
+  question_vi: Gắp cái cột o185.
+  solution: (holding o30)
+  tags:
+  - explicit
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-23
+  name: Move box o120 to place p11
+  question: Move box o59 to mesh place p11.
+  question_vi: Di chuyển hộp o120 đến vị trí p11.
+  solution: (object-in-place o59 p11)
+  tags:
+  - explicit
+  - rearrangement
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-24
+  name: Pick box o120 and visit trash o19
+  question: First pick up box o59 and then head over to trash o19.
+  question_vi: Trước tiên gắp hộp o120 và sau đó đi tới thùng rác o19.
+  solution: (and (holding o59) (at-object o19))
+  tags:
+  - explicit
+  - rearrangement
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: EXP-25
+  name: Visit place 59110 and stay at place 10247
+  question: First go to place p59110 and then stay at place p56525.
+  question_vi: Đầu tiên đến tọa độ p59110 và sau đó dừng lại tại p10247.
+  solution: (and (visited-place p59110) (at-place p56525))
+  tags:
+  - explicit
+  - rearrangement
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal

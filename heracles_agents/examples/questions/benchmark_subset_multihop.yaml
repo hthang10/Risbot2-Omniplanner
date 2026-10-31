@@ -1,0 +1,276 @@
+questions:
+- uid: HOP-01
+  name: Navigate to quiet focus workspace
+  question: Walk into the quiet focus workspace.
+  question_vi: Di chuyển vào phòng làm việc yên tĩnh.
+  solution: (visited-region r3)
+  tags:
+  - multihop
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-02
+  name: Go to office printing station
+  question: Go to the office printing area.
+  question_vi: Đi đến khu vực máy in văn phòng.
+  solution: (or (at-place p2410) (visited-region r1))
+  tags:
+  - multihop
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-03
+  name: Walk to coffee brewing station
+  question: Walk to the coffee brewing station.
+  question_vi: Di chuyển tới quầy pha cà phê.
+  solution: (or (at-place p1568) (visited-region r1))
+  tags:
+  - multihop
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-04
+  name: Move to front reception desk
+  question: Walk to the front reception desk.
+  question_vi: Di chuyển đến bàn lễ tân.
+  solution: (or (at-place p56525) (visited-region r1))
+  tags:
+  - multihop
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-05
+  name: Go to main lounge sofa
+  question: Move to the main sofa in the lounge.
+  question_vi: Di chuyển tới cạnh chiếc ghế sofa ở sảnh.
+  solution: (or (at-place p59110) (visited-region r1))
+  tags:
+  - multihop
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-06
+  name: Walk to storage shelf area
+  question: Head to the storage shelf position.
+  question_vi: Đi tới vị trí kệ lưu trữ.
+  solution: (or (at-place p1424) (visited-object o7) (visited-object o103))
+  tags:
+  - multihop
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-07
+  name: Go to water dispenser area
+  question: Walk to the water dispenser location.
+  question_vi: Đi tới vị trí cây nước uống.
+  solution: (or (at-place p754) (visited-region r2))
+  tags:
+  - multihop
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-08
+  name: Walk to front entrance door
+  question: Go stand right near the front entrance door.
+  question_vi: Đến đứng ngay cạnh cửa vào chính.
+  solution: (or (at-place p11) (visited-region r1))
+  tags:
+  - multihop
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-09
+  name: Go to corner bookshelf
+  question: Walk over to the corner bookshelf.
+  question_vi: Di chuyển tới góc kệ sách.
+  solution: (or (visited-object o200) (visited-object o103))
+  tags:
+  - multihop
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-10
+  name: Go to window desk
+  question: Walk over to the desk near the window.
+  question_vi: Di chuyển tới bàn làm việc cạnh cửa sổ.
+  solution: (or (at-place p1396) (visited-region r1))
+  tags:
+  - multihop
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-11
+  name: Pick up coffee mug near laptop
+  question: Pick up the coffee mug near the laptop.
+  question_vi: Lấy cái cốc cà phê gần máy tính.
+  solution: (or (holding o43) (holding o59))
+  tags:
+  - multihop
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-12
+  name: Lift tool container in hallway
+  question: Lift the tool container box in the hallway.
+  question_vi: Nhấc hộp dụng cụ ở hành lang.
+  solution: (or (holding o30) (holding o373) (holding o59))
+  tags:
+  - multihop
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-13
+  name: Inspect box near bicycle
+  question: Get a good look at the box near the bicycle.
+  question_vi: Kiểm tra cái hộp gần xe đạp.
+  solution: (safe o59)
+  tags:
+  - multihop
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-14
+  name: Pick up metal wastebin in corridor
+  question: Pick up the metal wastebin in the corridor.
+  question_vi: Lấy cái thùng rác kim loại ở hành lang.
+  solution: (or (holding o64) (holding o64) (holding o19))
+  tags:
+  - multihop
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-15
+  name: Go to storage unit farthest away
+  question: Go to the storage unit that is farthest away.
+  question_vi: Đi đến tủ lưu trữ ở xa nhất.
+  solution: (or (visited-object o103) (visited-object o103))
+  tags:
+  - multihop
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-16
+  name: Pick up small trash bin
+  question: Pick up the small trash bin in the office.
+  question_vi: Nhặt cái thùng rác nhỏ trong phòng.
+  solution: (or (holding o79) (holding o19))
+  tags:
+  - multihop
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-17
+  name: Lift cardboard package box
+  question: Lift the cardboard package box.
+  question_vi: Nhấc cái thùng carton bưu kiện.
+  solution: (or (holding o59) (holding o59))
+  tags:
+  - multihop
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-18
+  name: Pick up sidewalk pole middle
+  question: Pick up the middle barrier pole on sidewalk.
+  question_vi: Lấy cái cột rào ở giữa trên vỉa hè.
+  solution: (or (holding o79) (holding o64))
+  tags:
+  - multihop
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-19
+  name: Pick up end pole post
+  question: Pick up the end pole post on sidewalk.
+  question_vi: Gắp cái cột rào ở ngoài cùng.
+  solution: (or (holding o30) (holding o79))
+  tags:
+  - multihop
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-20
+  name: Inspect main trash container
+  question: Inspect the main trash container object.
+  question_vi: Kiểm tra vật thể thùng rác chính.
+  solution: (or (safe o15) (safe o19))
+  tags:
+  - multihop
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-21
+  name: Stand in front of storage shelf
+  question: Stand right in front of the main storage unit.
+  question_vi: Đứng ngay trước mặt tủ kho chính.
+  solution: (or (at-object o103) (at-object o7))
+  tags:
+  - multihop
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-22
+  name: Bring mug to lounge
+  question: Pick up the mug and carry it to the main lounge.
+  question_vi: Lấy cái cốc và mang tới sảnh chính.
+  solution: (and (holding o43) (in-region r1))
+  tags:
+  - multihop
+  - rearrangement
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-23
+  name: Bring box to printer
+  question: Move the cardboard box to the printing station.
+  question_vi: Mang hộp carton tới chỗ máy in.
+  solution: (or (object-in-place o59 p2410) (and (holding o59) (in-region r1)))
+  tags:
+  - multihop
+  - rearrangement
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-24
+  name: Carry trash to storage room
+  question: Move metal wastebin o64 into storage room.
+  question_vi: Mang thùng rác kim loại o64 vào phòng kho.
+  solution: (and (holding o64) (in-region r5))
+  tags:
+  - multihop
+  - rearrangement
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: HOP-25
+  name: Bring mug and place near box
+  question: Bring the coffee mug and set it down near the box o59.
+  question_vi: Mang cốc cà phê đặt cạnh hộp o59.
+  solution: (and (holding o43) (at-object o59))
+  tags:
+  - multihop
+  - rearrangement
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal

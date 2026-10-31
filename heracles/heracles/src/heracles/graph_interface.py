@@ -484,37 +484,37 @@ def add_edges_from_db(db, G):
 
 def db_to_spark_mesh_place(mp, label_to_semantic_id):
     attrs = spark_dsg.Place2dNodeAttributes()
-    attrs.name = mp["nodeSymbol"]
-    attrs.position = mp["center"]
-    attrs.semantic_label = label_to_semantic_id[mp["class"]]
+    attrs.name = mp.get("nodeSymbol", "")
+    attrs.position = mp["center"] if mp.get("center") is not None else [0.0, 0.0, 0.0]
+    attrs.semantic_label = label_to_semantic_id.get(mp.get("class"), 0)
     return attrs
 
 
 def db_to_spark_place(p, label_to_semantic_id):
     attrs = spark_dsg.PlaceNodeAttributes()
-    attrs.name = p["nodeSymbol"]
-    attrs.position = p["center"]
+    attrs.name = p.get("nodeSymbol", "")
+    attrs.position = p["center"] if p.get("center") is not None else [0.0, 0.0, 0.0]
     return attrs
 
 
 def db_to_spark_object(o, label_to_semantic_id):
     attrs = spark_dsg.ObjectNodeAttributes()
-    attrs.name = o["nodeSymbol"]
-    attrs.position = o["center"]
-    attrs.semantic_label = label_to_semantic_id[o["class"]]
-    attrs.name = o["name"]
-    attrs.bounding_box = spark_dsg.BoundingBox(
-        [o["bbox_dim"][0], o["bbox_dim"][1], o["bbox_dim"][2]],  # dimensions
-        [o["bbox_center"][0], o["bbox_center"][1], o["bbox_center"][2]],  # center
-    )
+    attrs.name = o.get("name") or o.get("nodeSymbol", "")
+    attrs.position = o["center"] if o.get("center") is not None else [0.0, 0.0, 0.0]
+    attrs.semantic_label = label_to_semantic_id.get(o.get("class"), 0)
+    if o.get("bbox_dim") is not None and o.get("bbox_center") is not None:
+        attrs.bounding_box = spark_dsg.BoundingBox(
+            [o["bbox_dim"][0], o["bbox_dim"][1], o["bbox_dim"][2]],  # dimensions
+            [o["bbox_center"][0], o["bbox_center"][1], o["bbox_center"][2]],  # center
+        )
     return attrs
 
 
 def db_to_spark_room(r, room_label_to_semantic_id):
     attrs = spark_dsg.RoomNodeAttributes()
-    attrs.name = r["nodeSymbol"]
-    attrs.position = r["center"]
-    attrs.semantic_label = room_label_to_semantic_id[r["class"]]
+    attrs.name = r.get("nodeSymbol", "")
+    attrs.position = r["center"] if r.get("center") is not None else [0.0, 0.0, 0.0]
+    attrs.semantic_label = room_label_to_semantic_id.get(r.get("class"), 0)
     attrs.bounding_box = spark_dsg.BoundingBox([0.1, 0.1, 0.1])
     return attrs
 

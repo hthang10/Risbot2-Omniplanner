@@ -1,0 +1,277 @@
+questions:
+- uid: ABS-01
+  name: Walk to main lounge
+  question: Walk to the main lounge entrance area.
+  question_vi: Hãy di chuyển đến khu vực sảnh chính.
+  solution: (visited-region r1)
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-02
+  name: Head to central hallway
+  question: Head over to the central hallway corridor.
+  question_vi: Đi đến khu vực hành lang trung tâm.
+  solution: (visited-region r2)
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-03
+  name: Navigate to hallway 3
+  question: Walk into hallway section 3.
+  question_vi: Di chuyển vào khu vực hành lang 3.
+  solution: (visited-region r3)
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-04
+  name: Go to living section
+  question: Go to the living room corridor section 4.
+  question_vi: Hãy đi đến phần hành lang phòng khách 4.
+  solution: (visited-region r4)
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-05
+  name: Move to storage hallway 5
+  question: Navigate to the storage corridor section 5.
+  question_vi: Di chuyển đến khu vực hành lang lưu trữ 5.
+  solution: (visited-region r5)
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-06
+  name: Walk to entrance lounge
+  question: Walk over to the entrance lounge.
+  question_vi: Đi tới sảnh đón khách.
+  solution: (visited-region r1)
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-07
+  name: Move along main corridor
+  question: Move along the main corridor.
+  question_vi: Di chuyển dọc theo hành lang chính.
+  solution: (visited-region r2)
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-08
+  name: Stay at main lounge
+  question: Stay inside the main lounge.
+  question_vi: Dừng lại bên trong sảnh chính.
+  solution: (in-region r1)
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-09
+  name: Stay at central hallway
+  question: Stay at the central hallway corridor.
+  question_vi: Dừng lại tại hành lang trung tâm.
+  solution: (in-region r2)
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-10
+  name: Stay at hallway 3
+  question: Remain inside hallway section 3.
+  question_vi: Ở lại bên trong phòng hành lang 3.
+  solution: (in-region r3)
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-11
+  name: Stay at living room section
+  question: Stay at the living room section 4.
+  question_vi: Ở lại khu vực phòng khách 4.
+  solution: (in-region r4)
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-12
+  name: Stay at storage hallway
+  question: Stay inside storage section 5.
+  question_vi: Dừng lại ở khu vực phòng kho 5.
+  solution: (in-region r5)
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-13
+  name: Visit lounge and hallway 2
+  question: Visit both the entrance lounge and central hallway 2.
+  question_vi: Đi thăm cả sảnh chính r1 và hành lang trung tâm r2.
+  solution: (and (visited-region r1) (visited-region r2))
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-14
+  name: Visit hallway 3 or storage 5
+  question: Go to either hallway 3 or storage section 5.
+  question_vi: Đi tới hành lang 3 hoặc khu vực phòng kho 5.
+  solution: (or (visited-region r3) (visited-region r5))
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-15
+  name: Navigate hallway 2 to living section 4
+  question: Navigate through central hallway 2 into living section 4.
+  question_vi: Đi qua hành lang 2 rồi vào phòng khách 4.
+  solution: (and (visited-region r2) (visited-region r4))
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-16
+  name: First hallway 2 then stay at living section 4
+  question: First visit hallway 2 and finally stay in living section 4.
+  question_vi: Trước tiên đi qua hành lang 2 và cuối cùng dừng lại ở phòng khách 4.
+  solution: (and (visited-region r2) (in-region r4))
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-17
+  name: Visit r2 r3 r4 r5 avoiding lounge r1
+  question: Visit hallways r2, r3, r4, and r5 without going into main lounge r1.
+  question_vi: Đi thăm các hành lang r2, r3, r4, r5 mà không vào sảnh chính r1.
+  solution: (and (visited-region r2) (visited-region r3) (visited-region r4) (visited-region
+    r5) (not (visited-region r1)))
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-18
+  name: Go to storage r5 avoiding lounge r1
+  question: Go to storage section r5 while avoiding the main entrance lounge r1.
+  question_vi: Đi tới phòng kho r5 và không đi vào sảnh r1.
+  solution: (and (visited-region r5) (not (visited-region r1)))
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-19
+  name: Inspect trash o19 while in room r2
+  question: Inspect trash o19 while staying in hallway r2.
+  question_vi: Kiểm tra thùng rác o19 khi ở phòng r2.
+  solution: (and (safe o19) (in-region r2))
+  tags:
+  - abstraction
+  - rearrangement
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-20
+  name: Pick up box o120 while in room r5
+  question: Pick up box o120 while inside storage room r5.
+  question_vi: Gắp hộp o120 khi ở trong phòng r5.
+  solution: (and (holding o59) (in-region r5))
+  tags:
+  - abstraction
+  - rearrangement
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-21
+  name: Move box o120 to storage room r5
+  question: Move box o120 into storage room r5.
+  question_vi: Di chuyển hộp o120 vào trong phòng r5.
+  solution: (and (holding o59) (in-region r5))
+  tags:
+  - abstraction
+  - rearrangement
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-22
+  name: Pick mug o43 and visit room r1
+  question: Pick up coffee mug o43 and stay in lounge r1.
+  question_vi: Gắp cốc o43 và dừng tại sảnh r1.
+  solution: (and (holding o43) (in-region r1))
+  tags:
+  - abstraction
+  - rearrangement
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-23
+  name: Inspect wastebin o64 in hallway r2
+  question: Inspect wastebin o64 and stay in hallway r2.
+  question_vi: Kiểm tra thùng rác o64 và ở phòng r2.
+  solution: (and (safe o64) (in-region r2))
+  tags:
+  - abstraction
+  - rearrangement
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-24
+  name: Visit room r1 then stay in room r3
+  question: First visit lounge r1 and then stay in hallway r3.
+  question_vi: Đi sảnh r1 trước rồi dừng tại phòng r3.
+  solution: (and (visited-region r1) (in-region r3))
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: ABS-25
+  name: Visit room r4 then stay in room r5
+  question: First visit room r4 and then stay in storage room r5.
+  question_vi: Đi phòng r4 trước rồi ở lại phòng r5.
+  solution: (and (visited-region r4) (in-region r5))
+  tags:
+  - abstraction
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal

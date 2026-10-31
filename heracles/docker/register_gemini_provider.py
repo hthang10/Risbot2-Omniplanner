@@ -202,11 +202,9 @@ def main():
         print("[ChatDSG] WARNING: No points extracted from PDDL goal! Robot will NOT move.", file=sys.stderr, flush=True)
         print(f"[ChatDSG] Original input: {robot_name_to_pddl_goal}", file=sys.stderr, flush=True)
 
-    # Then publish PDDL goal on topics (background, with timeout)
-    for t in pddl_topics:
-        cmd_pddl = f"""bash -c "{source_cmd} timeout 5 ros2 topic pub --once {t} omniplanner_msgs/msg/PddlGoalMsgList \\"{msg_string}\\"" &"""
-        print(f"[ChatDSG] Executing PDDL pub (bg): {cmd_pddl}", file=sys.stderr, flush=True)
-        os.system(cmd_pddl)
+    # Không gửi thêm goal PDDL: risbot2_omniplanner.yaml giờ có planner PDDL, gửi cả hai sẽ sinh hai
+    # kế hoạch liên tiếp cho cùng một lệnh. Luồng PDDL đầy đủ (bộ kiểm tra goal, bộ điều phối tuần tự)
+    # chạy bằng Risbot2-Omniplanner/run_chatdsg_robot.sh.
 
     return f"Sent goal for risbot2 to topics (extracted points: {points_to_visit})"'''
 

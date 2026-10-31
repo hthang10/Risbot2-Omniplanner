@@ -1,0 +1,38 @@
+---
+# Tác tử ChatDSG trên RISBot2, mô hình OpenAI (cấu hình dùng cho kết quả của đồ án).
+# Biến môi trường do run_chatdsg_robot.sh đặt: HERACLES_OPENAI_API_KEY, HERACLES_NEO4J_*.
+client:
+  client_type: openai
+  HERACLES_OPENAI_API_KEY: "${HERACLES_OPENAI_API_KEY}"
+  timeout: 20
+model_info:
+  model: gpt-4o-mini
+  temperature: 0.2
+  seed: 123
+agent_info:
+  prompt_settings:
+    base_prompt: agent_prompt.yaml
+  tools:
+    - name: run_cypher_query
+      bound_args:
+        dsgdb_conf: &dsgdb
+          dsg_interface_type: heracles
+          uri: "${HERACLES_NEO4J_URI}"
+          HERACLES_NEO4J_USERNAME: "${HERACLES_NEO4J_USERNAME}"
+          HERACLES_NEO4J_PASSWORD: "${HERACLES_NEO4J_PASSWORD}"
+    - name: get_robot_location
+      bound_args:
+        dsgdb_conf: *dsgdb
+    - name: find_objects
+      bound_args:
+        dsgdb_conf: *dsgdb
+    # planner_topic, tên robot: lấy từ biến môi trường HERACLES_* (heracles_agents/robot_profile.py)
+    - name: send_multirobot_pddl_goal
+    - name: visualize_objects
+      bound_args:
+        viz_topic: /viz_objects_marker_array
+    - name: execute_sequential_pddl_plan
+      bound_args:
+        dsgdb_conf: *dsgdb
+  tool_interface: openai
+  max_iterations: 6

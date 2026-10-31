@@ -17,8 +17,13 @@ COMPOSE_FILE="${SCRIPT_DIR}/docker/docker-compose.yaml"
 DEFAULT_DSG="${SCRIPT_DIR}/heracles/examples/scene_graphs/frontend/dsg_with_mesh.json"
 CUSTOM_DSG="${1:-}"
 
-# API key
-export HERACLES_GEMINI_API_KEY="${HERACLES_GEMINI_API_KEY:-AQ.Ab8RN6J-GIlglN4Me9ciMf9-51PdUvxIdShLGiMxOpfJeNCgQw}"
+# API key: đặt trong môi trường hoặc ~/.heracles_env, không ghi khóa vào mã nguồn
+[ -f "$HOME/.heracles_env" ] && source "$HOME/.heracles_env"
+if [ -z "${HERACLES_GEMINI_API_KEY:-}" ]; then
+    echo "Thiếu HERACLES_GEMINI_API_KEY (export hoặc đặt trong ~/.heracles_env)"
+    exit 1
+fi
+export HERACLES_GEMINI_API_KEY
 
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'

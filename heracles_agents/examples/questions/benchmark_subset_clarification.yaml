@@ -1,0 +1,276 @@
+questions:
+- uid: CLA-01
+  name: Grab any wastebin
+  question: Grab any available wastebin in the area.
+  question_vi: Lấy một cái thùng rác bất kỳ.
+  solution: (or (holding o19) (holding o30) (holding o64) (holding o79))
+  tags:
+  - clarification
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-02
+  name: Pick up one of the sidewalk poles
+  question: Go pick up one of the poles on the sidewalk.
+  question_vi: Đi gắp một trong các cột rào chắn.
+  solution: (or (holding o64) (holding o79) (holding o30))
+  tags:
+  - clarification
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-03
+  name: Move to one of the sidewalk poles
+  question: Move to one of the poles on the sidewalk.
+  question_vi: Đi tới một trong các cột rào chắn.
+  solution: (or (visited-object o64) (visited-object o79) (visited-object o30))
+  tags:
+  - clarification
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-04
+  name: Inspect any trash bin
+  question: Inspect any trash bin in the building.
+  question_vi: Kiểm tra một thùng rác bất kỳ.
+  solution: (or (safe o19) (safe o30) (safe o64) (safe o79))
+  tags:
+  - clarification
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-05
+  name: Pick up any box
+  question: Pick up any storage box available.
+  question_vi: Gắp một hộp lưu trữ bất kỳ.
+  solution: (or (holding o59) (holding o59) (holding o291))
+  tags:
+  - clarification
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-06
+  name: Walk to any sofa in lounge
+  question: Walk over to any sofa seat in lounge.
+  question_vi: Đi tới ghế sofa bất kỳ ở sảnh.
+  solution: (or (visited-object o2) (visited-object o238) (visited-object p59110))
+  tags:
+  - clarification
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-07
+  name: Inspect any storage unit
+  question: Inspect any storage shelf unit.
+  question_vi: Kiểm tra tủ lưu trữ bất kỳ.
+  solution: (or (safe o7) (safe o17) (safe o103) (safe o82))
+  tags:
+  - clarification
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-08
+  name: Go to printer or coffee station
+  question: Walk over to the printer area or the coffee station.
+  question_vi: Đi đến khu vực máy in hoặc quầy cà phê.
+  solution: (or (at-place p2410) (at-place p1568))
+  tags:
+  - clarification
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-09
+  name: Pick up mug or box
+  question: Pick up either the coffee mug o43 or the box o120.
+  question_vi: Gắp cốc o43 hoặc hộp o120.
+  solution: (or (holding o43) (holding o59))
+  tags:
+  - clarification
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-10
+  name: Visit room r3 or room r5
+  question: Go to either room r3 or room r5.
+  question_vi: Đi tới phòng r3 hoặc phòng r5.
+  solution: (or (visited-region r3) (visited-region r5))
+  tags:
+  - clarification
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-11
+  name: Inspect trash o19 or trash o64
+  question: Inspect either wastebin o19 or wastebin o64.
+  question_vi: Kiểm tra thùng rác o19 hoặc o64.
+  solution: (or (safe o19) (safe o64))
+  tags:
+  - clarification
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-12
+  name: Stand at place p50 or place p100
+  question: Stand at place p50 or place p100.
+  question_vi: Đứng tại mốc p50 hoặc p100.
+  solution: (or (at-place p754) (at-place p59110))
+  tags:
+  - clarification
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-13
+  name: Pick up any wastebin in hallway r2
+  question: Pick up any wastebin located in hallway r2.
+  question_vi: Lấy thùng rác bất kỳ ở phòng r2.
+  solution: (or (holding o19) (holding o64))
+  tags:
+  - clarification
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-14
+  name: Move box o120 to p11 or p50
+  question: Move box o120 to place p11 or place p50.
+  question_vi: Chuyển hộp o120 tới p11 hoặc p50.
+  solution: (or (object-in-place o59 p11) (object-in-place o59 p754))
+  tags:
+  - clarification
+  - rearrangement
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-15
+  name: Go to place p238 or p285
+  question: Go to place p238 or place p285.
+  question_vi: Đi đến mốc p238 hoặc p285.
+  solution: (or (visited-place p1424) (visited-place p2410))
+  tags:
+  - clarification
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-16
+  name: Inspect box o59 or box o291
+  question: Inspect box o59 or box o291.
+  question_vi: Kiểm tra hộp o59 hoặc o291.
+  solution: (or (safe o59) (safe o291))
+  tags:
+  - clarification
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-17
+  name: Visit lounge r1 or living r4
+  question: Visit entrance lounge r1 or living room r4.
+  question_vi: Thăm sảnh r1 hoặc phòng r4.
+  solution: (or (visited-region r1) (visited-region r4))
+  tags:
+  - clarification
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-18
+  name: Pick up pole o155 or o185
+  question: Pick up barrier pole o155 or pole o185.
+  question_vi: Gắp cột o155 hoặc cột o185.
+  solution: (or (holding o64) (holding o30))
+  tags:
+  - clarification
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-19
+  name: Move to object o19 or o43
+  question: Move to wastebin o19 or mug o43.
+  question_vi: Đi tới thùng rác o19 hoặc cốc o43.
+  solution: (or (at-object o19) (at-object o43))
+  tags:
+  - clarification
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-20
+  name: Pick up any mug
+  question: Pick up any coffee mug in the lounge.
+  question_vi: Lấy cốc cà phê bất kỳ ở sảnh.
+  solution: (holding o43)
+  tags:
+  - clarification
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-21
+  name: Inspect wastebin o79 or o30
+  question: Inspect wastebin o79 or wastebin o30.
+  question_vi: Kiểm tra thùng rác o79 hoặc o30.
+  solution: (or (safe o79) (safe o30))
+  tags:
+  - clarification
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-22
+  name: Go to place p10247 or p59110
+  question: Navigate to place p10247 or mesh p59110.
+  question_vi: Đi đến điểm p10247 hoặc mesh p59110.
+  solution: (or (visited-place p56525) (visited-place p59110))
+  tags:
+  - clarification
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-23
+  name: Pick box o59 or move to r5
+  question: Pick up box o59 or move into storage room r5.
+  question_vi: Gắp hộp o59 hoặc di chuyển vào phòng r5.
+  solution: (or (holding o59) (visited-region r5))
+  tags:
+  - clarification
+  - rearrangement
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-24
+  name: Inspect pole o160 or o185
+  question: Inspect barrier pole o160 or pole o185.
+  question_vi: Kiểm tra cột o160 hoặc cột o185.
+  solution: (or (safe o79) (safe o30))
+  tags:
+  - clarification
+  - pick-and-place
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal
+- uid: CLA-25
+  name: Go to room r2 or room r4
+  question: Navigate to hallway room r2 or room r4.
+  question_vi: Di chuyển đến phòng r2 hoặc phòng r4.
+  solution: (or (visited-region r2) (visited-region r4))
+  tags:
+  - clarification
+  - navigation
+  correctness_comparator:
+    comparison_type: PDDL
+    relation: equal

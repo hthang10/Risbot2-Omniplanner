@@ -1,0 +1,49 @@
+metadata: {}
+configurations:
+
+    cypher-feedforward-qa:
+        dsg_interface:
+            dsg_interface_type: heracles
+            uri: "neo4j://127.0.0.1:7687"
+        pipeline: feedforward_cypher_qa
+        phases:
+            generate-cypher:
+                client:
+                    client_type: openai
+                    # auth key is supplied by HERACLES_OPENAI_API_KEY
+                    timeout: 20
+
+                model_info:
+                    model: gpt-5-mini
+                    temperature: 1.0
+                    seed: 123
+
+                agent_info:
+                    prompt_settings:
+                        base_prompt: $HERACLES_AGENTS_PATH/examples/prompts/dsg_feedforward_prompt.yaml
+                    tools: []
+                    tool_interface: openai
+                    max_iterations: 1
+
+            refine:
+                client:
+                    client_type: openai
+                    timeout: 20
+
+                model_info:
+                    model: gpt-5-mini
+                    temperature: 1.0
+                    seed: 123
+
+                agent_info:
+                    prompt_settings:
+                        base_prompt: $HERACLES_AGENTS_PATH/examples/prompts/dsg_feedforward_refinement_prompt.yaml
+                        output_type: SLDP_TOOL
+                        sldp_answer_type_hint: true
+                    tools:
+                        - name: sldp_answer_tool
+                    tool_interface: openai
+                    max_iterations: 1
+
+        #questions: $HERACLES_AGENTS_PATH/src/heracles_agents/questions/dsg_qa/nina_questions.yaml
+        questions: $HERACLES_AGENTS_PATH/src/heracles_agents/questions/dsg_qa/evaluation_questions.yaml

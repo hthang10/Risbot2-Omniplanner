@@ -1,0 +1,814 @@
+---
+# Natural Language Retrieval & Grounding Benchmark Dataset (100 Scenarios)
+# Created for ChatDSG / Heracles Spatial Memory Evaluation
+# IMPORTS: Prompts are 100% natural human language WITHOUT explicit node IDs (no R7, O43, P1350 in user inputs).
+
+questions:
+  # =========================================================================
+  # LEVEL 1: Natural Navigation (30 Scenarios)
+  # =========================================================================
+  - uid: "NAV-01"
+    name: "Go to kitchen"
+    question: "Walk to the kitchen area."
+    question_vi: "Hãy di chuyển đến khu vực nhà bếp."
+    solution: "(at-region r7)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-02"
+    name: "Move to main lobby"
+    question: "Head over to the main entrance lobby."
+    question_vi: "Đi đến khu vực sảnh vào chính."
+    solution: "(at-region r1)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-03"
+    name: "Navigate to hallway"
+    question: "Walk into the central hallway corridor."
+    question_vi: "Di chuyển ra đoạn hành lang trung tâm."
+    solution: "(at-region r2)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-04"
+    name: "Go to living room"
+    question: "Go to the living room."
+    question_vi: "Hãy đi đến phòng khách."
+    solution: "(at-region r4)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-05"
+    name: "Move to storage room"
+    question: "Navigate to the storage area."
+    question_vi: "Di chuyển đến khu vực lưu trữ đồ."
+    solution: "(at-region r5)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-06"
+    name: "Go to resting area"
+    question: "Walk over to the rest zone."
+    question_vi: "Đi tới khu vực nghỉ ngơi."
+    solution: "(at-region r6)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-07"
+    name: "Head to dining room"
+    question: "Move to the dining room area."
+    question_vi: "Đi đến khu vực phòng ăn."
+    solution: "(at-region r8)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-08"
+    name: "Go to restroom"
+    question: "Navigate to the restroom."
+    question_vi: "Di chuyển đến nhà vệ sinh."
+    solution: "(at-region r9)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-09"
+    name: "Go to main office"
+    question: "Walk to the main office workspace."
+    question_vi: "Di chuyển vào phòng làm việc chính."
+    solution: "(at-region r12)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-10"
+    name: "Move to seating section"
+    question: "Go to the comfortable lounge seating area."
+    question_vi: "Hãy đi đến khu vực ghế ngồi thư giãn."
+    solution: "(at-region r15)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-11"
+    name: "Go to server room"
+    question: "Head inside the server equipment room."
+    question_vi: "Di chuyển vào phòng máy chủ."
+    solution: "(at-region r18)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-12"
+    name: "Navigate to conference room"
+    question: "Walk to the main conference meeting room."
+    question_vi: "Đi đến phòng họp lớn."
+    solution: "(at-region r20)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-13"
+    name: "Return to home base"
+    question: "Return to the initial starting point."
+    question_vi: "Quay trở lại vị trí xuất phát ban đầu."
+    solution: "(at-poi pstart)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-14"
+    name: "Go near front entrance door"
+    question: "Go stand right near the front entrance door."
+    question_vi: "Đến đứng ngay cạnh cửa vào chính."
+    solution: "(at-poi p11)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-15"
+    name: "Move to water dispenser area"
+    question: "Walk to the water dispenser location."
+    question_vi: "Đi tới vị trí cây nước uống."
+    solution: "(at-poi p50)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-16"
+    name: "Go to lounge sofa"
+    question: "Move to the main sofa in the lounge."
+    question_vi: "Di chuyển tới cạnh chiếc ghế sofa ở sảnh."
+    solution: "(at-poi p100)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-17"
+    name: "Walk to corridor junction"
+    question: "Go to the intersection of the main hallway."
+    question_vi: "Đi đến ngã tư hành lang chính."
+    solution: "(at-poi p1350)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-18"
+    name: "Navigate to desk corner"
+    question: "Walk over to the desk near the window."
+    question_vi: "Di chuyển tới bàn làm việc cạnh cửa sổ."
+    solution: "(at-poi p1396)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-19"
+    name: "Go to storage shelf point"
+    question: "Head to the primary storage shelf position."
+    question_vi: "Đi tới vị trí kệ lưu trữ chính."
+    solution: "(at-poi p238)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-20"
+    name: "Move to coffee station spot"
+    question: "Walk to the coffee brewing station."
+    question_vi: "Di chuyển tới quầy pha cà phê."
+    solution: "(at-poi p255)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-21"
+    name: "Go to printer station"
+    question: "Go to the office printing area."
+    question_vi: "Đi đến vị trí máy in văn phòng."
+    solution: "(at-poi p285)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-22"
+    name: "Move to bookshelf corner"
+    question: "Walk over to the corner bookshelf."
+    question_vi: "Di chuyển tới góc kệ sách."
+    solution: "(at-poi p293)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-23"
+    name: "Go to lounge exit door"
+    question: "Go to the lounge exit area."
+    question_vi: "Đi tới cửa lối ra của sảnh."
+    solution: "(at-poi p500)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-24"
+    name: "Move to reception desk spot"
+    question: "Walk to the front reception desk."
+    question_vi: "Di chuyển đến bàn lễ tân."
+    solution: "(at-poi p10247)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-25"
+    name: "Go to quiet room"
+    question: "Navigate to the quiet focus room."
+    question_vi: "Hãy đi vào phòng tập trung yên tĩnh."
+    solution: "(at-region r3)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-26"
+    name: "Walk to executive office"
+    question: "Head inside the executive office room."
+    question_vi: "Đi vào phòng làm việc giám đốc."
+    solution: "(at-region r70)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-27"
+    name: "Move to cafeteria corner"
+    question: "Walk to the cafeteria seating section."
+    question_vi: "Di chuyển tới góc phòng ăn tự phục vụ."
+    solution: "(at-poi p120)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-28"
+    name: "Go to hallway end node"
+    question: "Walk all the way to the end of the east hallway."
+    question_vi: "Đi đến cuối hành lang phía đông."
+    solution: "(at-poi p200)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-29"
+    name: "Move to entrance vestibule"
+    question: "Stand in the entrance vestibule."
+    question_vi: "Đứng ở khu vực đệm cửa ra vào."
+    solution: "(at-poi p105)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  - uid: "NAV-30"
+    name: "Go to lounge balcony access"
+    question: "Navigate to the lounge balcony door."
+    question_vi: "Hãy đi tới cửa ra ban công ở phòng khách."
+    solution: "(at-poi p100)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [navigation, easy, natural-language]
+
+  # =========================================================================
+  # LEVEL 2: Object Retrieval & Manipulation (35 Scenarios)
+  # =========================================================================
+  - uid: "PICK-01"
+    name: "Pick up the blue mug on desk"
+    question: "Pick up the blue coffee mug from the office desk."
+    question_vi: "Lấy cái ly cà phê màu xanh trên bàn làm việc."
+    solution: "(holding o43)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-02"
+    name: "Grab office chair"
+    question: "Grab the ergonomic swivel chair."
+    question_vi: "Gắp chiếc ghế xoay văn phòng."
+    solution: "(holding o238)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-03"
+    name: "Lift heavy cardboard box"
+    question: "Lift the cardboard box resting on the floor."
+    question_vi: "Nhấc cái thùng carton trên sàn lên."
+    solution: "(holding o255)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-04"
+    name: "Pick up lunch container"
+    question: "Pick up the lunch box from the table."
+    question_vi: "Lấy hộp đồ ăn trên bàn."
+    solution: "(holding o8)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-05"
+    name: "Grab wooden dining chair"
+    question: "Pick up the wooden dining chair."
+    question_vi: "Lấy chiếc ghế gỗ phòng ăn."
+    solution: "(holding o7)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-06"
+    name: "Grab small coffee table"
+    question: "Grab the small side table."
+    question_vi: "Gắp chiếc bàn trà nhỏ."
+    solution: "(holding o285)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-07"
+    name: "Pick up file cabinet"
+    question: "Pick up the small storage cabinet."
+    question_vi: "Lấy cái tủ đựng tài liệu nhỏ."
+    solution: "(holding o293)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-08"
+    name: "Lift water bottle"
+    question: "Lift the clear water bottle."
+    question_vi: "Nhấc chai nước trong suốt lên."
+    solution: "(holding o12)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-09"
+    name: "Grab plastic cup"
+    question: "Grab the red plastic cup on the counter."
+    question_vi: "Lấy cái cốc nhựa màu đỏ trên quầy."
+    solution: "(holding o55)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-10"
+    name: "Pick up textbook"
+    question: "Pick up the thick textbook on the shelf."
+    question_vi: "Nhặt cuốn sách giáo trình trên kệ lên."
+    solution: "(holding o9)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-11"
+    name: "Grab serving tray"
+    question: "Grab the black serving tray."
+    question_vi: "Gắp cái khay bưng đồ màu đen."
+    solution: "(holding o102)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-12"
+    name: "Pick up silver laptop"
+    question: "Pick up the silver laptop resting on the desk."
+    question_vi: "Lấy chiếc máy tính xách tay màu bạc trên bàn."
+    solution: "(holding o14)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-13"
+    name: "Lift tool container"
+    question: "Lift the blue tool container."
+    question_vi: "Nhấc hộp đựng dụng cụ màu xanh lên."
+    solution: "(holding o30)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-14"
+    name: "Pick up electric kettle"
+    question: "Pick up the electric kettle near the sink."
+    question_vi: "Lấy ấm đun nước điện cạnh bồn rửa."
+    solution: "(holding o5)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-15"
+    name: "Grab wire wastebasket"
+    question: "Grab the mesh wastebasket."
+    question_vi: "Nhặt cái sọt rác lưới."
+    solution: "(holding o18)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-16"
+    name: "Pick up courier box"
+    question: "Pick up the delivery package."
+    question_vi: "Lấy gói hàng bưu phẩm."
+    solution: "(holding o50)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-17"
+    name: "Grab leather tote bag"
+    question: "Grab the brown tote bag."
+    question_vi: "Gắp cái túi xách màu nâu."
+    solution: "(holding o62)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-18"
+    name: "Lift decorative vase"
+    question: "Lift the ceramic vase from the table."
+    question_vi: "Nhấc bình hoa gốm trên bàn."
+    solution: "(holding o99)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-19"
+    name: "Pick up desk lamp"
+    question: "Pick up the adjustable desk lamp."
+    question_vi: "Lấy chiếc đèn học điều chỉnh được."
+    solution: "(holding o15)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-20"
+    name: "Grab metal trash bin"
+    question: "Grab the stainless steel trash bin."
+    question_vi: "Gắp thùng rác inox."
+    solution: "(holding o88)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-21"
+    name: "Pick up notebook"
+    question: "Pick up the spiral notebook."
+    question_vi: "Nhặt cuốn sổ tay lò xo."
+    solution: "(holding o10)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-22"
+    name: "Lift throw pillow"
+    question: "Lift the couch cushion pillow."
+    question_vi: "Nhấc chiếc gối tựa ghế sofa."
+    solution: "(holding o77)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-23"
+    name: "Grab ceramic mug"
+    question: "Grab the white ceramic coffee mug."
+    question_vi: "Gắp cái cốc sứ màu trắng."
+    solution: "(holding o21)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-24"
+    name: "Pick up smartphone"
+    question: "Pick up the smartphone on the desk."
+    question_vi: "Lấy chiếc điện thoại thông minh trên bàn."
+    solution: "(holding o33)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-25"
+    name: "Lift plastic organizer box"
+    question: "Lift the plastic organizer bin."
+    question_vi: "Nhấc hộp nhựa đựng đồ phân loại."
+    solution: "(holding o45)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-26"
+    name: "Grab ceramic plate"
+    question: "Grab the white dinner plate."
+    question_vi: "Lấy cái đĩa ăn màu trắng."
+    solution: "(holding o11)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-27"
+    name: "Pick up storage basket"
+    question: "Pick up the woven storage basket."
+    question_vi: "Gắp chiếc giỏ mây lưu trữ."
+    solution: "(holding o60)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-28"
+    name: "Lift computer keyboard"
+    question: "Lift the wireless computer keyboard."
+    question_vi: "Nhấc bàn phím máy tính không dây."
+    solution: "(holding o82)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-29"
+    name: "Grab document folder"
+    question: "Grab the blue document folder."
+    question_vi: "Gắp kẹp tài liệu màu xanh."
+    solution: "(holding o91)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-30"
+    name: "Pick up screwdriver"
+    question: "Pick up the hand tool on the workbench."
+    question_vi: "Lấy công cụ sửa chữa trên bàn thợ."
+    solution: "(holding o105)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-31"
+    name: "Grab wall clock"
+    question: "Grab the small round clock."
+    question_vi: "Gắp chiếc đồng hồ tròn nhỏ."
+    solution: "(holding o3)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-32"
+    name: "Pick up optical mouse"
+    question: "Pick up the computer mouse."
+    question_vi: "Nhặt con chuột máy tính lên."
+    solution: "(holding o24)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-33"
+    name: "Lift wooden crate"
+    question: "Lift the wooden storage crate."
+    question_vi: "Nhấc thùng gỗ đựng đồ lên."
+    solution: "(holding o19)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-34"
+    name: "Grab potted plant"
+    question: "Grab the small potted desk plant."
+    question_vi: "Lấy chậu cây cảnh nhỏ để bàn."
+    solution: "(holding o6)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  - uid: "PICK-35"
+    name: "Pick up sealed parcel"
+    question: "Pick up the sealed parcel box."
+    question_vi: "Gắp hộp bưu kiện đã dán kín."
+    solution: "(holding o80)"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [manipulation, medium, object-retrieval]
+
+  # =========================================================================
+  # LEVEL 3: Complex Multi-Stage Rearrangement (35 Scenarios)
+  # =========================================================================
+  - uid: "REARR-01"
+    name: "Bring blue mug to small side table"
+    question: "Bring the blue coffee mug and place it next to the side table."
+    question_vi: "Hãy mang cái ly cà phê màu xanh đặt cạnh chiếc bàn trà nhỏ."
+    solution: "(and (holding o43) (at-object o285))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-02"
+    name: "Move cardboard box near ergonomic chair"
+    question: "Take the cardboard box and put it near the ergonomic chair."
+    question_vi: "Mang cái thùng carton đặt cạnh chiếc ghế xoay văn phòng."
+    solution: "(and (holding o255) (at-object o238))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-03"
+    name: "Transport lunch container to storage cabinet"
+    question: "Move the lunch box and place it by the storage cabinet."
+    question_vi: "Hãy di chuyển hộp đồ ăn đến đặt ở tủ đựng tài liệu."
+    solution: "(and (holding o8) (at-object o293))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-04"
+    name: "Move dining chair into kitchen"
+    question: "Pick up the wooden dining chair and move it into the kitchen."
+    question_vi: "Gắp chiếc ghế gỗ và chuyển nó vào phòng bếp."
+    solution: "(and (holding o7) (at-region r7))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-05"
+    name: "Bring plastic cup to dining room"
+    question: "Take the red plastic cup and place it in the dining room."
+    question_vi: "Lấy cái cốc nhựa màu đỏ đặt vào phòng ăn."
+    solution: "(and (holding o55) (at-region r8))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-06"
+    name: "Carry serving tray to main office"
+    question: "Carry the black serving tray to the main office workspace."
+    question_vi: "Mang cái khay bưng đồ màu đen đến phòng làm việc chính."
+    solution: "(and (holding o102) (at-region r12))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-07"
+    name: "Transport tool container to executive office"
+    question: "Pick up the blue tool container and transport it to the executive office."
+    question_vi: "Hãy gắp hộp dụng cụ và chuyển nó tới phòng giám đốc."
+    solution: "(and (holding o30) (at-region r70))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-08"
+    name: "Place silver laptop next to blue mug"
+    question: "Put the silver laptop next to the blue coffee mug."
+    question_vi: "Đặt chiếc máy tính màu bạc cạnh cái ly cà phê màu xanh."
+    solution: "(and (holding o14) (at-object o43))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-09"
+    name: "Move water bottle to entrance lobby"
+    question: "Move the clear water bottle to the main lobby entrance."
+    question_vi: "Di chuyển chai nước trong suốt đến khu vực sảnh chính."
+    solution: "(and (holding o12) (at-region r1))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-10"
+    name: "Place textbook near cardboard box"
+    question: "Take the textbook and place it by the cardboard box."
+    question_vi: "Lấy cuốn sách giáo trình đặt cạnh thùng carton."
+    solution: "(and (holding o9) (at-object o255))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-11"
+    name: "Bring lunch box next to blue mug"
+    question: "Bring the lunch box and set it next to the blue coffee mug."
+    question_vi: "Hãy mang hộp đồ ăn đặt cạnh cái ly cà phê màu xanh."
+    solution: "(and (holding o8) (at-object o43))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-12"
+    name: "Move ergonomic chair to conference room"
+    question: "Move the ergonomic swivel chair into the main conference room."
+    question_vi: "Hãy di chuyển chiếc ghế xoay văn phòng tới phòng họp lớn."
+    solution: "(and (holding o238) (at-region r20))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-13"
+    name: "Place wastebasket near side table"
+    question: "Take the mesh wastebasket and place it near the small side table."
+    question_vi: "Lấy sọt rác lưới đặt cạnh chiếc bàn trà nhỏ."
+    solution: "(and (holding o18) (at-object o285))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-14"
+    name: "Put electric kettle in kitchen"
+    question: "Put the electric kettle inside the kitchen area."
+    question_vi: "Đặt ấm đun nước điện vào trong khu vực nhà bếp."
+    solution: "(and (holding o5) (at-region r7))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-15"
+    name: "Bring wooden chair to main office"
+    question: "Bring the wooden dining chair to the main office."
+    question_vi: "Mang chiếc ghế gỗ đến phòng làm việc chính."
+    solution: "(and (holding o7) (at-region r12))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-16"
+    name: "Move water bottle next to plastic cup"
+    question: "Move the clear water bottle right next to the red plastic cup."
+    question_vi: "Di chuyển chai nước trong suốt đến cạnh cái cốc nhựa màu đỏ."
+    solution: "(and (holding o12) (at-object o55))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-17"
+    name: "Place textbook in focus room"
+    question: "Pick up the textbook and place it inside the quiet focus room."
+    question_vi: "Nhặt cuốn sách giáo trình và đặt nó vào phòng tập trung yên tĩnh."
+    solution: "(and (holding o9) (at-region r3))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-18"
+    name: "Carry silver laptop to seating area"
+    question: "Carry the silver laptop over to the lounge seating section."
+    question_vi: "Mang máy tính xách tay màu bạc đến khu vực ghế ngồi thư giãn."
+    solution: "(and (holding o14) (at-region r15))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-19"
+    name: "Bring cardboard box to side table"
+    question: "Bring the cardboard box and set it next to the side table."
+    question_vi: "Mang cái thùng carton đặt cạnh chiếc bàn trà nhỏ."
+    solution: "(and (holding o255) (at-object o285))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-20"
+    name: "Move blue mug to dining room"
+    question: "Move the blue coffee mug to the dining room."
+    question_vi: "Hãy chuyển cái ly cà phê màu xanh tới phòng ăn."
+    solution: "(and (holding o43) (at-region r8))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-21"
+    name: "Take delivery package to living room"
+    question: "Take the delivery package and place it in the living room."
+    question_vi: "Mang gói hàng bưu phẩm đến đặt ở phòng khách."
+    solution: "(and (holding o50) (at-region r4))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-22"
+    name: "Move tote bag next to ergonomic chair"
+    question: "Move the brown tote bag next to the ergonomic swivel chair."
+    question_vi: "Di chuyển cái túi xách màu nâu đến cạnh chiếc ghế xoay văn phòng."
+    solution: "(and (holding o62) (at-object o238))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-23"
+    name: "Bring desk lamp to rest zone"
+    question: "Bring the adjustable desk lamp to the rest zone."
+    question_vi: "Mang chiếc đèn học đến khu vực nghỉ ngơi."
+    solution: "(and (holding o15) (at-region r6))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-24"
+    name: "Place vase next to storage cabinet"
+    question: "Place the ceramic vase right beside the storage cabinet."
+    question_vi: "Đặt bình hoa gốm cạnh chiếc tủ tài liệu."
+    solution: "(and (holding o99) (at-object o293))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-25"
+    name: "Carry trash bin into server room"
+    question: "Carry the stainless steel trash bin into the server room."
+    question_vi: "Mang thùng rác inox vào phòng máy chủ."
+    solution: "(and (holding o88) (at-region r18))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-26"
+    name: "Take notebook near delivery package"
+    question: "Take the notebook and set it down near the delivery package."
+    question_vi: "Lấy cuốn sổ tay đặt cạnh gói hàng bưu phẩm."
+    solution: "(and (holding o10) (at-object o50))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-27"
+    name: "Put dinner plate in dining room"
+    question: "Put the white dinner plate in the dining room."
+    question_vi: "Đặt cái đĩa ăn màu trắng vào phòng ăn."
+    solution: "(and (holding o11) (at-region r8))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-28"
+    name: "Move white mug to entrance lobby"
+    question: "Move the white ceramic mug out to the entrance lobby."
+    question_vi: "Di chuyển cái cốc sứ màu trắng ra khu vực sảnh chính."
+    solution: "(and (holding o21) (at-region r1))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-29"
+    name: "Bring storage basket near side table"
+    question: "Bring the woven storage basket near the side table."
+    question_vi: "Mang giỏ mây lưu trữ đến cạnh chiếc bàn trà nhỏ."
+    solution: "(and (holding o60) (at-object o285))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-30"
+    name: "Put smartphone next to silver laptop"
+    question: "Put the smartphone next to the silver laptop."
+    question_vi: "Đặt chiếc điện thoại thông minh cạnh máy tính màu bạc."
+    solution: "(and (holding o33) (at-object o14))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-31"
+    name: "Move document folder to main office"
+    question: "Move the document folder into the main office."
+    question_vi: "Chuyển kẹp tài liệu vào phòng làm việc chính."
+    solution: "(and (holding o91) (at-region r12))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-32"
+    name: "Take throw pillow to quiet focus room"
+    question: "Take the couch pillow into the quiet focus room."
+    question_vi: "Mang chiếc gối tựa vào phòng tập trung yên tĩnh."
+    solution: "(and (holding o77) (at-region r3))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-33"
+    name: "Place organizer box in storage area"
+    question: "Place the plastic organizer bin inside the storage area."
+    question_vi: "Đặt hộp nhựa phân loại vào khu vực lưu trữ."
+    solution: "(and (holding o45) (at-region r5))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-34"
+    name: "Bring sealed parcel to conference room"
+    question: "Bring the sealed parcel to the main conference room."
+    question_vi: "Đưa hộp bưu kiện tới phòng họp lớn."
+    solution: "(and (holding o80) (at-region r20))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
+
+  - uid: "REARR-35"
+    name: "Move desk lamp to entrance lobby"
+    question: "Move the desk lamp out to the entrance lobby."
+    question_vi: "Di chuyển chiếc đèn học đến khu vực sảnh chính."
+    solution: "(and (holding o15) (at-region r1))"
+    correctness_comparator: {comparison_type: "PDDL", relation: "equal"}
+    tags: [rearrangement, hard, multi-stage]
