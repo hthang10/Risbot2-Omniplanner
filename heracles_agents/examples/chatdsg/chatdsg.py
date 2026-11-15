@@ -88,10 +88,15 @@ class InputDisplayApp(App):
         cxt.history = self.messages
 
         def run_agent():
-            success, answer = cxt.run()
-            responses = cxt.get_agent_responses()
-            for r in responses[initial_length:]:
-                text_log.write(r.parsed_response)
+            try:
+                success, answer = cxt.run()
+                responses = cxt.get_agent_responses()
+                for r in responses[initial_length:]:
+                    text_log.write(r.parsed_response)
+                    text_log.write("")
+            except Exception as e:
+                logger.exception("Error executing agent")
+                text_log.write(f"[bold red]Lỗi tác tử:[/] {e}")
                 text_log.write("")
 
         thread = threading.Thread(target=run_agent)

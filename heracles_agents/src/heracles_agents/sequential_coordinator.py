@@ -186,9 +186,14 @@ class SequentialPddlCoordinator:
 
         if predicate in ("visited-region", "in-region"):
             end_room = str(end_loc.get("current_room_id", "")).lower()
-            return {"reached": end_room == target, "expected_room": target, "end_room": end_room}
+            if end_room == target:
+                return {"reached": True, "expected_room": target, "end_room": end_room}
+            if end_loc.get("room_count") == 1 and end_room not in ("", "unknown", "single_room"):
+                # Bản đồ chỉ có đúng 1 Room nhưng end_loc có thể chưa nối CONTAINS tới place đích
+                return {"reached": end_room == target, "expected_room": target, "end_room": end_room}
+            return {"reached": False, "expected_room": target, "end_room": end_room}
 
-        if predicate == "visited-object":
+        if predicate in ("visited-object", "at-object"):
             center = self._object_center(target)
             coords = end_loc.get("coordinates") or {}
             if center is None or "x" not in coords:

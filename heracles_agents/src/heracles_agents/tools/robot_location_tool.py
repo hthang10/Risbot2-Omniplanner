@@ -1,5 +1,6 @@
 import json
 import logging
+import math
 import time
 from typing import Optional, Tuple
 
@@ -177,7 +178,7 @@ def get_robot_semantic_location(
 
         x, y, z = pose
 
-        # 4. Tìm Place gần nhất và Room chứa Place đó trong 3D Scene Graph (quét sâu 3 tầng CONTAINS*1..3)
+        # 4. Tìm Place gần nhất và tất cả Room trong 3D Scene Graph (hỗ trợ cả 0, 1 hoặc nhiều Room)
         geo_query = f"""
         MATCH (p)
         WHERE (p:MeshPlace OR p:Place) AND p.center IS NOT NULL
@@ -195,31 +196,84 @@ def get_robot_semantic_location(
         except Exception:
             place_res = []
 
+        rooms_query = """
+        MATCH (r:Room)
+        RETURN r.nodeSymbol AS id, r.class AS room_class, r.semantic_aliases AS aliases,
+               r.center.x AS rx, r.center.y AS ry, r.center.z AS rz
+        """
+        try:
+            all_rooms = db.query(rooms_query) or []
+        except Exception:
+            all_rooms = []
+        total_rooms = len(all_rooms)
+
         nearest_place = place_res[0].get("nearest_place") if place_res else None
         distance_to_place = (
             round(float(place_res[0].get("distance_to_place", 0.0)), 2)
-            if place_res
+            if place_res and place_res[0].get("distance_to_place") is not None
             else None
         )
-        # Mặc định R1/lounge chỉ đúng với Building 45 mô phỏng; robot thật để trống khi DSG không có phòng
+        # Mặc định R1/lounge chỉ đúng với Building 45 mô phỏng; robot thật hỗ trợ cả 0 Room và 1+ Room
         sim_fallback = robot_profile.LOCATION_FALLBACK == "r1"
-        room_id = place_res[0].get("room_id") if place_res else ("R1" if sim_fallback else None)
-        room_class = place_res[0].get("room_class") if place_res else ("lounge" if sim_fallback else None)
-        room_aliases = place_res[0].get("room_aliases") if place_res else []
+        room_id = place_res[0].get("room_id") if place_res else None
+        room_class = place_res[0].get("room_class") if place_res else None
+        room_aliases = (place_res[0].get("room_aliases") or []) if place_res else []
 
-        # 5. Lấy danh sách đồ vật trong phòng đó
+        if room_id is None:
+            if total_rooms == 1:
+                only_room = all_rooms[0]
+                room_id = only_room.get("id")
+                room_class = only_room.get("room_class")
+                room_aliases = only_room.get("aliases") or []
+            elif total_rooms > 1:
+                rooms_with_center = [
+                    r for r in all_rooms if r.get("rx") is not None and r.get("ry") is not None
+                ]
+                if rooms_with_center:
+                    nearest_r = min(
+                        rooms_with_center,
+                        key=lambda r: math.hypot(float(r["rx"]) - x, float(r["ry"]) - y),
+                    )
+                    room_id = nearest_r.get("id")
+                    room_class = nearest_r.get("room_class")
+                    room_aliases = nearest_r.get("aliases") or []
+            elif sim_fallback:
+                room_id = "R1"
+                room_class = "lounge"
+
+        # 5. Lấy danh sách đồ vật trong phòng hoặc gần robot nhất
         objects_in_room = []
         if room_id:
             obj_query = f"""
             MATCH (r:Room {{nodeSymbol: '{room_id}'}})-[:CONTAINS*1..3]->(o:Object)
             RETURN DISTINCT o.nodeSymbol AS id, o.class AS class, o.semantic_aliases AS aliases, o.material AS material
-            LIMIT 10
+            LIMIT 15
             """
             try:
-                obj_res = db.query(obj_query)
+                obj_res = db.query(obj_query) or []
                 objects_in_room = [
                     f"{o['id']} ({o['class']}{', ' + o['material'] if o.get('material') else ''})"
                     for o in obj_res
+                    if "id" in o
+                ]
+            except Exception:
+                pass
+
+        if not objects_in_room:
+            nearby_obj_query = f"""
+            MATCH (o:Object)
+            WHERE o.center IS NOT NULL
+            WITH o, point.distance(o.center, point({{x: {x}, y: {y}, z: {z}}})) AS dist
+            ORDER BY dist ASC
+            LIMIT 30
+            RETURN o.nodeSymbol AS id, o.class AS class, o.semantic_aliases AS aliases,
+                   o.material AS material, round(dist * 100.0) / 100.0 AS distance_m
+            """
+            try:
+                nearby_res = db.query(nearby_obj_query) or []
+                objects_in_room = [
+                    f"{o['id']} ({o['class']}{', ' + o['material'] if o.get('material') else ''}, {o.get('distance_m')}m)"
+                    for o in nearby_res
                     if "id" in o
                 ]
             except Exception:
@@ -231,11 +285,21 @@ def get_robot_semantic_location(
             "coordinates": {"x": round(x, 2), "y": round(y, 2), "z": round(z, 2)},
             "nearest_place": nearest_place,
             "distance_to_nearest_place_meters": distance_to_place,
-            "current_room_id": room_id.lower() if room_id else ("r1" if sim_fallback else "unknown"),
-            "current_room_class": room_class,
+            "room_count": total_rooms,
+            "current_room_id": (
+                "single_room"
+                if total_rooms == 0
+                else (room_id.lower() if room_id else ("r1" if sim_fallback else "unknown"))
+            ),
+            "current_room_class": "single_room" if total_rooms == 0 else room_class,
             "room_aliases": room_aliases,
             "objects_in_current_room": objects_in_room,
         }
+        if total_rooms == 0:
+            result["status"] = (
+                "Single-room environment (no Room layer in scene graph). "
+                "Use Place (p...) or Object (o...) symbols directly."
+            )
 
         return json.dumps(result, ensure_ascii=False, indent=2)
 

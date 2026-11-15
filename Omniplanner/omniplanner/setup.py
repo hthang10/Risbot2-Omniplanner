@@ -11,4 +11,9 @@ setup(
     packages=find_packages("src"),
     package_data={"": ["*.yaml", "*.pddl"]},
     install_requires=[],
+    entry_points={
+        "console_scripts": [
+            "fast-downward = dsg_pddl.pddl_planning:fast_downward_cli",
+        ],
+    },
 )

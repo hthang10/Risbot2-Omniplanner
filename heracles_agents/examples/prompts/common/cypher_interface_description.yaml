@@ -49,8 +49,8 @@ interface_description: |
     MATCH (r:Room) WHERE r.class = 'lounge' OR ANY(a IN r.semantic_aliases WHERE a CONTAINS 'dining') RETURN r.nodeSymbol
 
   MULTI-HOP RAG FALLBACK RULE:
-  If a direct query yields no results or multiple rooms have similar objects, execute a 2-hop graph traversal query to inspect objects along with their `o.semantic_aliases` and `o.material` properties:
-    MATCH (r:Room)-[:CONTAINS*1..2]->(o:Object) RETURN r.nodeSymbol AS roomId, o.nodeSymbol AS objectId, o.class AS class, o.material AS material, o.semantic_aliases AS aliases
+  If a direct query yields no results or multiple rooms have similar objects, execute an optional multi-hop graph traversal query to inspect objects along with their `o.semantic_aliases`, `o.material`, and optional room (so single-room maps with 0 or 1 `:Room` still return all objects):
+    MATCH (o:Object) OPTIONAL MATCH (r:Room)-[:CONTAINS*1..3]->(o) RETURN r.nodeSymbol AS roomId, o.nodeSymbol AS objectId, o.class AS class, o.material AS material, o.semantic_aliases AS aliases
 
 
   SYNONYM & ONTOLOGY MAPPING RULE:

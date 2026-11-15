@@ -35,6 +35,11 @@ ThrottlingException = BedrockRuntime.exceptions.ThrottlingException
 ModelTimeoutException = BedrockRuntime.exceptions.ModelTimeoutException
 ServiceUnavailableException = BedrockRuntime.exceptions.ServiceUnavailableException
 
+try:
+    from google.genai.errors import APIError as GeminiAPIError
+except ImportError:
+    GeminiAPIError = None
+
 
 
 def _tool_call_name_args(message):
@@ -271,6 +276,10 @@ def get_summary_text(resp: dict):
     elif "toolUse" in resp:
         # bedrock
         return "Function Call: " + get_bedrock_block_summary(resp)
+    elif "type" in resp and resp["type"] == "gemini_function_call":
+        return f"Function Call: {resp.get('name')}({resp.get('args', {})})"
+    elif "type" in resp and resp["type"] == "gemini_function_response":
+        return "Tool result: " + str(resp.get("output", ""))
     else:
         logger.warning(f"Don't know how to turn dict {resp} into elegant string")
         return str(resp)
@@ -355,6 +364,16 @@ class AgentContext:
                 )
                 time.sleep(wait_time_s)
                 continue
+            except Exception as ex:
+                if GeminiAPIError and isinstance(ex, GeminiAPIError):
+                    wait_s = 5 * (idx + 1)
+                    logging.warning(
+                        f"Hit Gemini API error ({getattr(ex, 'code', 'error')}: {getattr(ex, 'message', str(ex))[:120]}). "
+                        f"Waiting {wait_s}s before retry ({idx + 1} / {n_ratelimit_retries})..."
+                    )
+                    time.sleep(wait_s)
+                    continue
+                raise
 
             break
         return response

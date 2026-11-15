@@ -23,7 +23,7 @@ def send_pddl(pddl_goal_string, robot_name: str = None, planner_topic: str = Non
 
 pddl_tool = ToolDescription(
     name="send_pddl_goal",
-    description=f"An interface for sending a PDDL goal to the robot '{ROBOT}'. Use this to interact with the robot and send commands that the user requests. Please ask the user for confirmation before sending the pddl goal string.",
+    description=f"An interface for sending a single PDDL goal to the robot '{ROBOT}'. Use this (or send_multirobot_pddl_goal) for single-step commands once targets are resolved; for multi-step ordered commands, use execute_sequential_pddl_plan.",
     parameters=[
         FunctionParameter("pddl_goal_string", str, f"A PDDL goal to send to robot {ROBOT}."),
     ],
@@ -55,7 +55,7 @@ def send_multirobot_pddl(robot_name_to_pddl_goal, planner_topic: str = None):
 
 mr_pddl_tool = ToolDescription(
     name="send_multirobot_pddl_goal",
-    description=f"An interface for sending a PDDL goal to the robot '{ROBOT}'. Use this to send navigation and inspection commands that the user requests. The dictionary format is: {{'{ROBOT}': '<pddl_goal>'}}.",
+    description=f"An interface for sending a single-step PDDL goal to the robot '{ROBOT}'. Dispatch immediately once targets are resolved via find_objects ('unique' or 'multiple_same_room'). For multi-step ordered plans (e.g. go to A then go to B), use execute_sequential_pddl_plan instead. The dictionary format is: {{'{ROBOT}': '<pddl_goal>'}}.",
     parameters=[
         FunctionParameter(
             "robot_name_to_pddl_goal",

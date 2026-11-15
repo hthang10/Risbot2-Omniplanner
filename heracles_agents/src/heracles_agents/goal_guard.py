@@ -103,9 +103,13 @@ def parse_instruction(text):
 
 def _goal_position(goal, kind, ident):
     if kind == "object":
-        m = re.search(rf"visited-object\s+{ident}\b", goal)
+        m = re.search(rf"\(\s*(?:visited-object|at-object|holding)\s+{ident}\b", goal)
+        if m is None:
+            m = re.search(rf"(?:visited-object|at-object|holding)\s+{ident}\b", goal)
+    elif kind == "place":
+        m = re.search(rf"\(\s*(?:visited-place|at-place|at-poi)\s+{ident}\b", goal)
     else:
-        m = re.search(rf"\((?:visited-region|in-region)\s+{ident}\b", goal)
+        m = re.search(rf"\(\s*(?:visited-region|in-region|explored-region)\s+{ident}\b", goal)
     return m.start() if m else None
 
 
@@ -122,20 +126,35 @@ def _item_field(item, key):
     return getattr(item, key, None)
 
 
+def _extract_gemini_output(item):
+    raw = _item_field(item, "output")
+    if raw is None:
+        resp = _item_field(item, "response")
+        if isinstance(resp, dict):
+            raw = resp.get("result")
+        elif resp is not None:
+            raw = resp
+    return "" if raw is None else str(raw)
+
+
 def collect_context(history):
     """
-    Duyệt lịch sử hội thoại, trả về các câu lệnh người dùng, kết quả find_objects gần nhất và
-    các goal đã bị từ chối, tất cả tính từ lần gửi goal thành công gần nhất.
+    Duyệt lịch sử hội thoại (hỗ trợ cả định dạng OpenAI và Gemini), trả về:
+    - danh sách các câu lệnh người dùng,
+    - danh sách các kết quả find_objects từ sau lần gửi goal thành công gần nhất,
+    - tập các goal đã bị từ chối.
     """
     call_names, call_goals = {}, {}
-    user_texts, last_find, rejected = [], None, set()
+    pending_gemini_goals = []
+    user_texts, finds, rejected = [], [], set()
     for item in history:
         role = _item_field(item, "role")
         content = _item_field(item, "content")
+        item_type = _item_field(item, "type")
         if role == "user" and isinstance(content, str) and not content.startswith(TOOL_OUTPUT_PREFIX):
             user_texts.append(content)
             continue
-        if _item_field(item, "type") == "function_call":
+        if item_type == "function_call":
             call_id = _item_field(item, "call_id")
             call_names[call_id] = _item_field(item, "name")
             try:
@@ -143,12 +162,14 @@ def collect_context(history):
             except (TypeError, ValueError):
                 call_goals[call_id] = ""
             continue
-        if _item_field(item, "type") == "function_call_output":
+        if item_type == "function_call_output":
             call_id = _item_field(item, "call_id")
             name, output = call_names.get(call_id), str(_item_field(item, "output") or "")
             if name == "find_objects":
                 try:
-                    last_find = json.loads(output)
+                    parsed = json.loads(output)
+                    if isinstance(parsed, dict):
+                        finds.append(parsed)
                 except ValueError:
                     pass
             elif name in GOAL_TOOLS:
@@ -156,8 +177,37 @@ def collect_context(history):
                     rejected.add(call_goals.get(call_id, ""))
                 else:
                     # goal đã gửi: các câu lệnh và kết quả tìm kiếm trước đó đã được dùng xong
-                    user_texts, last_find, rejected = [], None, set()
-    return user_texts, last_find, rejected
+                    user_texts, finds, rejected = [], [], set()
+                    pending_gemini_goals.clear()
+            continue
+        if item_type == "gemini_function_call":
+            gname = _item_field(item, "name")
+            gargs = _item_field(item, "args") or {}
+            if gname in GOAL_TOOLS:
+                try:
+                    pending_gemini_goals.append(_goal_text(gargs if isinstance(gargs, dict) else {}))
+                except Exception:
+                    pending_gemini_goals.append("")
+            continue
+        if item_type == "gemini_function_response":
+            gname = _item_field(item, "name")
+            output = _extract_gemini_output(item)
+            if gname == "find_objects":
+                try:
+                    parsed = json.loads(output)
+                    if isinstance(parsed, dict):
+                        finds.append(parsed)
+                except ValueError:
+                    pass
+            elif gname in GOAL_TOOLS:
+                gtext = pending_gemini_goals.pop(0) if pending_gemini_goals else ""
+                if output.startswith(REJECT_MARKER):
+                    if gtext:
+                        rejected.add(gtext)
+                else:
+                    user_texts, finds, rejected = [], [], set()
+                    pending_gemini_goals.clear()
+    return user_texts, finds, rejected
 
 
 def check_goal(history, tool_name, args, pending_find=None):
@@ -165,14 +215,17 @@ def check_goal(history, tool_name, args, pending_find=None):
     if tool_name not in GOAL_TOOLS:
         return None
     try:
-        user_texts, last_find, rejected = collect_context(history)
+        user_texts, finds, rejected = collect_context(history)
         if pending_find is not None:
-            last_find = pending_find
+            if isinstance(pending_find, list):
+                finds.extend(f for f in pending_find if isinstance(f, dict))
+            elif isinstance(pending_find, dict):
+                finds.append(pending_find)
         goal = _goal_text(args)
         if goal in rejected:
             logger.info("goal_guard: identical goal re-sent after rejection; letting it through")
             return None
-        problems = _problems(goal, " \n".join(user_texts), last_find)
+        problems = _problems(goal, " \n".join(user_texts), finds)
     except Exception as ex:
         logger.warning(f"goal_guard: check skipped ({ex})")
         return None
@@ -185,9 +238,10 @@ def check_goal(history, tool_name, args, pending_find=None):
     return msg
 
 
-def _problems(goal, instruction, last_find):
+def _problems(goal, instruction, finds):
     problems = []
     required, forbidden = parse_instruction(instruction)
+    explicit_object_ids = {ident for _, kind, ident in required if kind == "object"}
 
     seen = set()
     for _, kind, ident in required:
@@ -221,19 +275,54 @@ def _problems(goal, instruction, last_find):
         if _goal_position(goal, "room", rid) is not None:
             problems.append(f"{rid.upper()} is forbidden by the user and must not appear in the goal.")
 
-    if last_find:
-        resolution = last_find.get("resolution")
-        has_object = re.search(r"visited-object\s+o\d+", goal) is not None
-        if resolution in ("unique", "multiple_same_room"):
+    if isinstance(finds, dict):
+        finds_list = [finds]
+    elif isinstance(finds, list):
+        finds_list = [f for f in finds if isinstance(f, dict)]
+    else:
+        finds_list = []
+
+    if finds_list:
+        goal_objects = re.findall(r"\b(?:visited-object|at-object|holding)\s+(o\d+)\b", goal)
+        has_object = len(goal_objects) > 0
+        last_find = finds_list[-1]
+
+        # Kiểm tra từng ID vật thể trong goal xem có khớp kết quả find_objects tương ứng không
+        for oid in goal_objects:
+            matched_find = None
+            for f in reversed(finds_list):
+                target_id = (f.get("target") or {}).get("id", "").lower()
+                cand_ids = {c.get("id", "").lower() for c in f.get("candidates", [])}
+                if oid == target_id or oid in cand_ids:
+                    matched_find = f
+                    break
+            if matched_find is not None:
+                res = matched_find.get("resolution")
+                if res in ("multiple_rooms", "multiple_unknown_room"):
+                    problems.append(
+                        matched_find.get("instruction")
+                        or "Ambiguous find_objects result across rooms; clarify with the user first."
+                    )
+                elif res in ("unique", "multiple_same_room"):
+                    target_id = (matched_find.get("target") or {}).get("id", "").lower()
+                    if target_id and oid != target_id and oid not in explicit_object_ids:
+                        problems.append(
+                            f"find_objects resolved the nearest target to {target_id.upper()}; "
+                            f"use (visited-object {target_id}) instead of {oid.upper()}."
+                        )
+
+        # Kiểm tra kết quả find_objects mới nhất (hoặc khi goal chưa có object nào)
+        last_res = last_find.get("resolution")
+        if last_res in ("unique", "multiple_same_room"):
             target = (last_find.get("target") or {}).get("id", "").lower()
             ids = {c.get("id", "").lower() for c in last_find.get("candidates", [])}
             if target and not any(_goal_position(goal, "object", i) is not None for i in ids | {target}):
                 problems.append(
                     f"find_objects resolved the target to {target.upper()}; the goal must contain (visited-object {target})."
                 )
-        elif resolution == "multiple_rooms" and not has_object:
+        elif last_res in ("multiple_rooms", "multiple_unknown_room") and not has_object:
             problems.append(
                 "The last find_objects result was ambiguous across rooms. Call find_objects again with the "
-                "room the user chose (room=...), then use (visited-object <id>) from its result."
+                "room the user chose (room=...), or clarify with the user first."
             )
     return problems
