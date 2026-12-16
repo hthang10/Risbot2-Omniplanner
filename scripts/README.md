@@ -1,39 +1,41 @@
-# Script chạy RISBot2: lập bản đồ 3DSG và điều hướng bằng ngôn ngữ
+# RISBot2 run scripts: 3D scene-graph mapping and natural-language navigation
 
-| File | Dùng để |
+| File | Purpose |
 |---|---|
-| `map_and_load.sh` | Bật robot + Hydra, lái robot lập bản đồ, lưu scene graph, nạp vào Neo4j |
-| `nav_chat.sh` | Bật robot + navigation (AMCL, Omniplanner, Nav2), mở khung chat để ra lệnh bằng tiếng Việt |
-| `common.sh` | Hàm dùng chung cho hai script trên. **Không chạy trực tiếp.** |
+| `map_and_load.sh` | Starts the robot + Hydra, you drive the robot to map the area, then it saves the scene graph and loads it into Neo4j |
+| `nav_chat.sh` | Starts the robot + navigation (AMCL, Omniplanner, Nav2) and opens a chat to give commands in natural language |
+| `common.sh` | Shared functions for the two scripts above. **Do not run it directly.** |
 
-Quy trình: **chạy `map_and_load.sh` một lần cho mỗi khu vực, rồi chạy `nav_chat.sh` mỗi lần muốn điều khiển robot.**
+Workflow: **run `map_and_load.sh` once per area, then run `nav_chat.sh` every time you want to command the robot.**
+
+For the system architecture and dependencies, see the [main README](../README.md).
 
 ---
 
-## Chuẩn bị (làm một lần)
+## Setup (once)
 
-1. **Build workspace:**
+1. **Build the workspace** (Release build, see the [main README](../README.md#build)):
    ```bash
    cd ~/hydra_ws && colcon build
    ```
-2. **Khóa API của LLM** đặt trong `~/.heracles_env`. File này không được commit.
+2. **LLM API keys** go in `~/.heracles_env`. Never commit this file.
    ```bash
-   export HERACLES_OPENAI_API_KEY="sk-..."  # OpenAI gpt-4o-mini (mặc định)
+   export HERACLES_OPENAI_API_KEY="sk-..."  # OpenAI gpt-4o-mini (default)
    export OPENAI_API_KEY="$HERACLES_OPENAI_API_KEY"
-   export HERACLES_GEMINI_API_KEY="..."     # Gemini (tùy chọn, dùng với --llm gemini)
+   export HERACLES_GEMINI_API_KEY="..."     # Gemini (optional, used with --llm gemini)
    ```
-3. **Quyền cổng Arduino** (`/dev/ttyACM0`):
+3. **Arduino port permission** (`/dev/ttyACM0`):
    ```bash
    sudo usermod -aG dialout $USER
    ```
-   Sau đó đăng xuất rồi đăng nhập lại. Kiểm tra bằng `getent group dialout`: kết quả phải có tên bạn.
-4. **Neo4j** chạy bằng Docker ở cổng 7687, tài khoản `neo4j / neo4j_pw`. Script tự tìm container có image `neo4j` và tự bật nếu nó đang tắt. Nếu máy chưa có container nào:
+   Then log out and log back in. Check with `getent group dialout`: the output must include your user name.
+4. **Neo4j** runs in Docker on port 7687, user `neo4j / neo4j_pw`. The scripts find the container whose image is `neo4j` and start it if it is stopped. If the machine has no such container yet:
    ```bash
    docker compose -f ~/hydra_ws/src/Risbot2-Omniplanner/heracles/docker/docker-compose.yaml up -d neo4j
    ```
-5. **Cắm đủ cảm biến:** ZED 2 (USB 3), Hokuyo (Ethernet, IP `192.168.44.10`), Arduino (`/dev/ttyACM0`).
+5. **Plug in all sensors:** ZED 2 (USB 3), Hokuyo (Ethernet, IP `192.168.44.10`), Arduino (`/dev/ttyACM0`).
 
-Không cần `source` gì trước khi chạy script, vì script tự nạp ROS 2, workspace và `~/.heracles_env`.
+You do not need to `source` anything before running the scripts: they load ROS 2, the workspace and `~/.heracles_env` themselves.
 
 ```bash
 cd ~/hydra_ws/src/Risbot2-Omniplanner/scripts
@@ -41,113 +43,113 @@ cd ~/hydra_ws/src/Risbot2-Omniplanner/scripts
 
 ---
 
-## 1. `map_and_load.sh`: lập bản đồ và nạp vào Neo4j
+## 1. `map_and_load.sh`: map an area and load it into Neo4j
 
 ```bash
-./map_and_load.sh --name phong_lab
+./map_and_load.sh --name lab_room
 ```
 
-Script lần lượt làm các bước sau:
+The script does the following, in order:
 
-1. Bật bringup (ZED, LiDAR, EKF, động cơ), chờ camera mở. Nếu ZED báo lỗi hoặc quá 60 s chưa mở, script tự reboot ZED rồi thử lại (tối đa 2 lần).
-2. Bật Hydra, chờ Hydra chạy.
-3. Báo **"Mapping. Drive the robot around the area now."** Mở terminal khác và lái robot đi quanh khu vực:
+1. Starts bringup (ZED, LiDAR, EKF, motors) and waits for the camera to open. If the ZED reports an error or has not opened after 60 s, the script reboots the ZED and tries again (at most 2 times).
+2. Starts Hydra and waits until it is running.
+3. Prints **"Mapping. Drive the robot around the area now."** Open another terminal and drive the robot around the area:
    ```bash
    source ~/hydra_ws/install/setup.bash
    ros2 run risbot2_teleop teleop_keyboard
    ```
-   Lái chậm, quay camera về phía các đồ vật để Hydra nhận diện được chúng.
-4. Lái xong thì quay lại terminal của script, **nhấn Enter** (hoặc Ctrl+C **một lần**).
-5. Hydra dừng và lưu scene graph. Với bản đồ lớn, bước này có thể mất tới 1 phút. **Không nhấn Ctrl+C thêm lần nữa**, vì làm vậy có thể khiến file lưu bị hỏng.
-6. Script in số vật thể và place trong bản đồ, rồi hỏi **"Replace ALL of it with this map? [y/N]"**. Gõ `y` để nạp vào Neo4j. Bước này **xóa toàn bộ dữ liệu cũ trong Neo4j**.
+   Drive slowly and point the camera at objects so Hydra can detect them.
+4. When you are done, go back to the script's terminal and **press Enter** (or Ctrl+C **once**).
+5. Hydra stops and saves the scene graph. For a large map this can take up to a minute. **Do not press Ctrl+C again**: that can leave a corrupted file.
+6. The script prints the number of objects and places in the map, then asks **"Replace ALL of it with this map? [y/N]"**. Type `y` to load it into Neo4j. This **deletes all existing data in Neo4j**.
 
-| Tùy chọn | Ý nghĩa |
+| Option | Meaning |
 |---|---|
-| `--name TEN` | Tên thư mục bản đồ (mặc định `map`) |
-| `--no-load` | Chỉ lập và lưu bản đồ, không đụng tới Neo4j |
-| `--yes`, `-y` | Nạp vào Neo4j mà không hỏi lại |
-| `--no-rviz` | Không mở RViz / Hydra visualizer |
-| `--help` | Xem hướng dẫn ngắn |
+| `--name NAME` | Name of the map folder (default `map`) |
+| `--no-load` | Only build and save the map; do not touch Neo4j |
+| `--yes`, `-y` | Load into Neo4j without asking |
+| `--no-rviz` | Do not open RViz / the Hydra visualizer |
+| `--help` | Show a short help |
 
-**Kết quả:**
-- Mỗi lần chạy lưu vào một thư mục riêng, `~/hydra_ws/maps/<tên>_<ngày>_<giờ>/`, nên bản đồ cũ không bao giờ bị ghi đè. File chính là `backend/dsg_with_mesh.json`.
-- `~/hydra_ws/maps/latest` luôn trỏ tới bản đồ mới nhất.
-- Nếu bản đồ rỗng (0 vật thể và 0 place), script **không nạp** vào Neo4j. Khi đó lập lại bản đồ và lái lâu hơn.
+**Output:**
+- Each run is saved in its own folder, `~/hydra_ws/maps/<name>_<date>_<time>/`, so old maps are never overwritten. The main file is `backend/dsg_with_mesh.json`.
+- `~/hydra_ws/maps/latest` always points to the newest map.
+- If the map is empty (0 objects and 0 places), the script **does not load** it into Neo4j. Map again and drive longer.
 
 ---
 
-## 2. `nav_chat.sh`: điều hướng bằng ngôn ngữ
+## 2. `nav_chat.sh`: navigate by natural language
 
 ```bash
 ./nav_chat.sh
 ```
 
-Script lần lượt làm các bước sau:
+The script does the following, in order:
 
-1. Kiểm tra khóa API, file scene graph (mặc định `~/hydra_ws/maps/latest`) và dữ liệu trong Neo4j.
-2. Bật bringup, rồi navigation: AMCL trên bản đồ 2D cắt từ scene graph, Omniplanner, Nav2 và cầu nối giữa chúng.
-3. Chờ Omniplanner sẵn sàng, kiểm tra `/scan`, `/dev/ttyACM0`, TF `map → base_link`, rồi in cảnh báo nếu thiếu thứ gì.
-4. Mở khung chat ChatDSG.
+1. Checks the API key, the scene-graph file (default `~/hydra_ws/maps/latest`) and the data in Neo4j.
+2. Starts bringup, then navigation: AMCL on the 2D map sliced from the scene graph, Omniplanner, Nav2 and the bridge between them.
+3. Waits for Omniplanner to be ready, checks `/scan`, `/dev/ttyACM0` and TF `map → base_link`, and prints a warning for anything missing.
+4. Opens the ChatDSG chat.
 
-**Trước khi ra lệnh:** trong RViz (Fixed Frame = `map`), dùng **2D Pose Estimate** để đặt đúng vị trí và hướng hiện tại của robot. Nếu bỏ qua bước này, AMCL sẽ coi robot đang ở `(0, 0)`.
+**Before giving a command:** in RViz (Fixed Frame = `map`), use **2D Pose Estimate** to set the robot's current position and heading. If you skip this, AMCL assumes the robot is at `(0, 0)`.
 
-**Trong khung chat:**
+**In the chat:**
 
-| Phím | Tác dụng |
+| Key | Action |
 |---|---|
-| Gõ chữ | Soạn lệnh, ví dụ: *"Đi tới cái thùng rác"*, *"Đi đến cái cửa rồi quay về cái hộp"* |
-| **Ctrl+B** | Gửi lệnh. Enter chỉ xuống dòng, không gửi. |
-| **Ctrl+Q** | Thoát chat, đồng thời tắt navigation và bringup |
+| Typing | Write a command, e.g. *"Go to the trash can"*, *"Go to the door, then come back to the box"* |
+| **Ctrl+B** | Send the command. Enter only adds a new line; it does not send. |
+| **Ctrl+Q** | Quit the chat; this also shuts down navigation and bringup |
 
-Nếu lệnh mơ hồ (ví dụ có nhiều cái ghế), tác tử sẽ hỏi lại; trả lời trong chat như bình thường. Lệnh nhiều điểm được thực hiện **từng chặng**: robot phải tới đích của chặng trước thì mới nhận chặng sau.
+If a command is ambiguous (e.g. there are several chairs), the agent asks you; answer in the chat as usual. Multi-stop commands run **leg by leg**: the robot must reach the previous leg's goal before it starts the next one.
 
-| Tùy chọn | Ý nghĩa |
+| Option | Meaning |
 |---|---|
-| `--dsg FILE.json` | Dùng file scene graph khác thay cho `latest` |
-| `--load` | Nạp file đó vào Neo4j trước khi chạy (xóa dữ liệu cũ) |
-| `--controller nav\|mppi\|teb` | Bộ điều khiển cục bộ của Nav2: DWB (mặc định), MPPI, TEB |
-| `--llm openai\|gemini` | Chọn LLM. Mặc định là OpenAI (gpt-4o-mini) nếu có khóa OpenAI, nếu không thì dùng Gemini. |
-| `--z-cut 0.4` | Độ cao (m) **tính từ sàn** (sàn tự phát hiện trong mesh) để cắt mesh thành bản đồ 2D cho AMCL. Mặc định 0.4 m. |
-| `--no-rviz` | Không mở RViz |
-| `--help` | Xem hướng dẫn ngắn |
+| `--dsg FILE.json` | Use another scene-graph file instead of `latest` |
+| `--load` | Load that file into Neo4j before starting (deletes the old data) |
+| `--controller nav\|mppi\|teb` | Nav2 local controller: DWB (default), MPPI, TEB |
+| `--llm openai\|gemini` | LLM to use. Default is OpenAI (gpt-4o-mini) if an OpenAI key exists, otherwise Gemini. |
+| `--z-cut 0.4` | Height (m) **above the floor** (the floor is detected in the mesh) at which the mesh is sliced into the 2D map for AMCL. Default 0.4 m. |
+| `--no-rviz` | Do not open RViz |
+| `--help` | Show a short help |
 
-Ví dụ: chạy lại một bản đồ cũ với MPPI.
+Example: run an older map with MPPI.
 ```bash
-./nav_chat.sh --dsg ~/hydra_ws/maps/phong_lab_20261213_101500/backend/dsg_with_mesh.json --load --controller mppi
+./nav_chat.sh --dsg ~/hydra_ws/maps/lab_room_20261213_101500/backend/dsg_with_mesh.json --load --controller mppi
 ```
 
-> **Bản đồ 2D cho AMCL và dữ liệu trong Neo4j phải cùng một file.** Nếu hai cái khác nhau, script sẽ cảnh báo *"Neo4j was loaded from ... but the 2D map for AMCL comes from ..."*. Khi đó thêm `--load` để đồng bộ.
+> **The 2D map for AMCL and the data in Neo4j must come from the same file.** If they differ, the script warns *"Neo4j was loaded from ... but the 2D map for AMCL comes from ..."*. Add `--load` to sync them.
 
 ---
 
-## Log và dọn dẹp
+## Logs and cleanup
 
-- Log của mỗi lần chạy nằm ở `~/hydra_ws/log/risbot2_runs/<ngày>_<giờ>/`: `bringup.log`, `hydra.log`, `nav.log`, `load_scene_graph.log`. Khi có lỗi, script in đường dẫn tới log cần xem.
-- Khi script kết thúc, kể cả khi bị lỗi, nó tự tắt các tiến trình ROS mà nó đã bật.
+- The logs of each run are in `~/hydra_ws/log/risbot2_runs/<date>_<time>/`: `bringup.log`, `hydra.log`, `nav.log`, `load_scene_graph.log`. On an error, the script prints the path of the log to read.
+- When a script exits, even after an error, it shuts down every ROS process it started.
 
-## Lỗi thường gặp
+## Common errors
 
-| Thông báo | Cách xử lý |
+| Message | What to do |
 |---|---|
-| `ZED error: ...` / `ZED did not open within 60s` | Script tự tắt bringup, reboot ZED bằng `/usr/local/zed/tools/ZED_Explorer --reboot`, chờ ZED xuất hiện lại trên USB rồi chạy lại bringup (tối đa 2 lần). Không cần làm gì thêm. |
-| `ZED still not working after 2 reboot(s)` | Rút ra cắm lại ZED, dùng cổng USB 3, kiểm tra bằng `lsusb \| grep -i stereolabs`. Log từng lần thử nằm trong `bringup_failed_N.log`. |
-| `No permission on /dev/ttyACM0` | Làm bước 3 ở phần Chuẩn bị |
-| `Hokuyo LiDAR not reachable` | Kiểm tra cáp mạng và `ping 192.168.44.10`. IP cấu hình nằm trong `urg_node2/config/params_ether.yaml`. |
-| `Neo4j is empty` | Chạy `map_and_load.sh`, hoặc `nav_chat.sh --load --dsg FILE` |
-| `Scene graph not found: .../maps/latest/...` | Chưa có bản đồ nào. Chạy `map_and_load.sh` trước. |
-| `The graph is empty` | Hydra không thấy gì. Lập lại bản đồ, lái lâu hơn và quay camera về phía đồ vật. |
-| `No Room layer` | Chỉ là cảnh báo. Lệnh nêu tên phòng (R1, R2...) sẽ không dùng được; lệnh theo vật thể vẫn chạy. |
-| `No TF map -> base_link yet` | Đặt vị trí robot bằng 2D Pose Estimate trong RViz |
-| `No LLM key` | Thêm khóa vào `~/.heracles_env` (bước 2 ở phần Chuẩn bị) |
+| `ZED error: ...` / `ZED did not open within 60s` | The script stops bringup, reboots the ZED with `/usr/local/zed/tools/ZED_Explorer --reboot`, waits for the ZED to come back on USB, and starts bringup again (at most 2 times). Nothing to do. |
+| `ZED still not working after 2 reboot(s)` | Unplug and replug the ZED, use a USB 3 port, and check with `lsusb \| grep -i stereolabs`. The log of each attempt is in `bringup_failed_N.log`. |
+| `No permission on /dev/ttyACM0` | Do step 3 of Setup |
+| `Hokuyo LiDAR not reachable` | Check the network cable and `ping 192.168.44.10`. The IP is set in `urg_node2/config/params_ether.yaml`. |
+| `Neo4j is empty` | Run `map_and_load.sh`, or `nav_chat.sh --load --dsg FILE` |
+| `Scene graph not found: .../maps/latest/...` | There is no map yet. Run `map_and_load.sh` first. |
+| `The graph is empty` | Hydra saw nothing. Map again, drive longer and point the camera at objects. |
+| `No Room layer` | Only a warning. Commands that name a room (R1, R2...) will not work; object commands still work. |
+| `No TF map -> base_link yet` | Set the robot's pose with 2D Pose Estimate in RViz |
+| `No LLM key` | Add the key to `~/.heracles_env` (step 2 of Setup) |
 
-## Biến môi trường (tùy chọn)
+## Environment variables (optional)
 
-| Biến | Mặc định |
+| Variable | Default |
 |---|---|
 | `RISBOT2_WS` | `~/hydra_ws` |
 | `RISBOT2_MAPS_DIR` | `~/hydra_ws/maps` |
 | `RISBOT2_LOG_DIR` | `~/hydra_ws/log/risbot2_runs` |
-| `ZED_OPEN_TIMEOUT` | `60`: số giây chờ ZED mở mỗi lần thử |
-| `ZED_MAX_REBOOTS` | `2`: số lần reboot ZED trước khi dừng hẳn |
-| `NEO4J_CONTAINER` | Container đầu tiên có image `neo4j` |
+| `ZED_OPEN_TIMEOUT` | `60`: seconds to wait for the ZED to open on each attempt |
+| `ZED_MAX_REBOOTS` | `2`: number of ZED reboots before giving up |
+| `NEO4J_CONTAINER` | The first container whose image is `neo4j` |
 | `HERACLES_NEO4J_URI` / `_USERNAME` / `_PASSWORD` | `neo4j://127.0.0.1:7687` / `neo4j` / `neo4j_pw` |
